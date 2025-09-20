@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Gas Agency System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-fire"></i>
+                <span>GasBook</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#bookings" class="nav-link">My Bookings</a>
+                <a href="#profile" class="nav-link">Profile</a>
+                <a href="#" id="logout-btn" class="nav-link">Logout</a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <h1><i class="fas fa-tachometer-alt"></i> User Dashboard</h1>
+            <p>Welcome to your GasBook dashboard</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-content">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Quick Actions -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" id="newBookingBtn"><i class="fas fa-plus"></i> New Booking</button>
+                            <button class="btn btn-secondary" id="viewHistoryBtn"><i class="fas fa-history"></i> View History</button>
+                            <button class="btn btn-info" id="updateProfileBtn"><i class="fas fa-user"></i> Update Profile</button>
+                            <button class="btn btn-warning" id="notificationsBtn"><i class="fas fa-bell"></i> Notifications</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Stats -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-pie"></i> Your Stats</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <h3 id="total-bookings">0</h3>
+                                <p>Total Bookings</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h3 id="pending-bookings">0</h3>
+                                <p>Pending</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h3 id="completed-bookings">0</h3>
+                                <p>Completed</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h3 id="loyalty-points">0</h3>
+                                <p>Loyalty Points</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Bookings -->
+            <div class="dashboard-card" id="bookings">
+                <div class="card-header">
+                    <h2><i class="fas fa-list"></i> Recent Bookings</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Date</th>
+                                    <th>Cylinder Type</th>
+                                    <th>Quantity</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookings-table-body">
+                                <!-- Booking data will be loaded here -->
+                                <tr>
+                                    <td colspan="6" class="text-center">No bookings found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Profile -->
+            <div class="dashboard-card" id="profile">
+                <div class="card-header">
+                    <h2><i class="fas fa-user-circle"></i> My Profile</h2>
+                </div>
+                <div class="card-body">
+                    <div id="profile-loading" class="text-center" style="display: block;">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p>Loading profile data...</p>
+                    </div>
+                    <div id="profile-error" class="text-center" style="display: none; color: red;">
+                        <i class="fas fa-exclamation-circle fa-2x"></i>
+                        <p>Failed to load profile data</p>
+                        <button id="retry-profile-load" class="btn btn-primary">Retry</button>
+                    </div>
+                    <div id="profile-content" class="profile-info" style="display: none;">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h3 id="user-name">Loading...</h3>
+                            <div class="profile-field">
+                                <label><i class="fas fa-envelope"></i> Email:</label>
+                                <span id="user-email">Loading...</span>
+                            </div>
+                            <div class="profile-field">
+                                <label><i class="fas fa-phone"></i> Phone:</label>
+                                <span id="user-phone">Loading...</span>
+                                <button id="add-phone-btn" class="btn btn-sm btn-outline-primary" style="display: none;">
+                                    <i class="fas fa-plus"></i> Add Phone
+                                </button>
+                            </div>
+                            <div class="profile-field">
+                                <label><i class="fas fa-map-marker-alt"></i> Address:</label>
+                                <span id="user-address">Loading...</span>
+                                <button id="add-address-btn" class="btn btn-sm btn-outline-primary" style="display: none;">
+                                    <i class="fas fa-plus"></i> Add Address
+                                </button>
+                            </div>
+                            <div class="profile-actions">
+                                <button id="edit-profile-btn" class="btn btn-secondary">
+                                    <i class="fas fa-edit"></i> Edit Profile
+                                </button>
+                                <button id="complete-profile-btn" class="btn btn-primary" style="display: none;">
+                                    <i class="fas fa-user-plus"></i> Complete Profile
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GasBook</h3>
+                    <p>Your trusted gas booking platform</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#bookings">My Bookings</a></li>
+                        <li><a href="#profile">Profile</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-phone"></i> 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@gasbook.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GasBook. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-edit"></i> Edit Profile</h2>
+                <span class="close" id="close-profile-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="edit-profile-form">
+                    <div class="form-group">
+                        <label for="edit-name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="edit-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="edit-email" name="email" readonly>
+                        <small class="form-text">Email cannot be changed</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-phone"><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="edit-phone" name="phone" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-address"><i class="fas fa-map-marker-alt"></i> Address</label>
+                        <textarea id="edit-address" name="address" rows="3" placeholder="Enter your complete address"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancel-profile-edit" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/logger.js"></script>
+    <script src="../backend/config/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                // Check if Firebase Service is already initialized
+                if (!window.firebaseService) {
+                    window.firebaseService = new FirebaseService();
+                }
+                
+                // Initialize dashboard
+                const authSystem = new AuthSystem();
+                
+                // Check if user is authenticated
+                authSystem.onAuthStateChanged((user) => {
+                    if (!user) {
+                        // Redirect to login if not authenticated
+                        window.location.href = 'login.html';
+                        return;
+                    }
+                    
+                    // Load user data
+                    loadUserData(user);
+                    
+                    // Load bookings data
+                    loadBookingsData(user.uid);
+                });
+            } catch (error) {
+                console.error('Error initializing dashboard:', error);
+                alert('Failed to initialize dashboard. Please try refreshing the page.');
+            }
+            
+            // Logout button
+            document.getElementById('logout-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                authSystem.signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            });
+
+            // Quick action buttons
+            const newBookingBtn = document.getElementById('newBookingBtn');
+            const viewHistoryBtn = document.getElementById('viewHistoryBtn');
+            const updateProfileBtn = document.getElementById('updateProfileBtn');
+            const notificationsBtn = document.getElementById('notificationsBtn');
+
+            if (newBookingBtn) {
+                newBookingBtn.addEventListener('click', function() {
+                    window.location.href = 'booking.html';
+                });
+            }
+
+            if (viewHistoryBtn) {
+                viewHistoryBtn.addEventListener('click', function() {
+                    // Scroll to bookings section
+                    document.getElementById('bookings').scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+
+            if (updateProfileBtn) {
+                updateProfileBtn.addEventListener('click', function() {
+                    // Scroll to profile section
+                    document.getElementById('profile').scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+
+            if (notificationsBtn) {
+                notificationsBtn.addEventListener('click', function() {
+                    alert('Notifications feature coming soon!');
+                });
+            }
+            
+            // Mobile menu toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Profile editing functionality
+            setupProfileEditing();
+        });
+        
+        // Load user profile data
+        async function loadUserData(user) {
+            console.log('Loading user data for:', user.uid, user.email);
+            
+            // Show loading state
+            document.getElementById('profile-loading').style.display = 'block';
+            document.getElementById('profile-error').style.display = 'none';
+            document.getElementById('profile-content').style.display = 'none';
+            
+            // Check if firebaseService is defined globally
+            if (typeof firebaseService === 'undefined') {
+                console.log('Creating new FirebaseService instance');
+                // Create a new instance if not available globally
+                window.firebaseService = new FirebaseService();
+            }
+            
+            // Test Firebase connection
+            console.log('FirebaseService instance:', window.firebaseService);
+            console.log('Firebase auth:', window.firebaseService.auth);
+            console.log('Firebase db:', window.firebaseService.db);
+            
+            // Try to get user data with better error handling
+            let userData = null;
+            try {
+                // Add timeout to prevent hanging
+                const timeoutPromise = new Promise((_, reject) => {
+                    setTimeout(() => reject(new Error('Request timeout')), 8000);
+                });
+                
+                userData = await Promise.race([
+                    window.firebaseService.getUserData(user.uid),
+                    timeoutPromise
+                ]);
+            } catch (error) {
+                console.warn('Could not fetch user data from Firestore:', error.message);
+                // Continue with null userData to use fallback
+            }
+            
+            // Process the data (whether from Firestore or fallback)
+            try {
+                console.log('User data retrieved:', userData);
+                
+                // Hide loading state
+                document.getElementById('profile-loading').style.display = 'none';
+                // Show profile content
+                document.getElementById('profile-content').style.display = 'block';
+                
+                if (userData) {
+                    // Handle different name formats (Google vs regular signup)
+                    let displayName = '';
+                    if (userData.fullName) {
+                        // Google sign-in user
+                        displayName = userData.fullName;
+                    } else if (userData.firstName && userData.lastName) {
+                        // Regular signup user
+                        displayName = userData.firstName + ' ' + userData.lastName;
+                    } else if (userData.firstName) {
+                        displayName = userData.firstName;
+                    } else {
+                        displayName = user.displayName || user.email;
+                    }
+                    
+                    document.getElementById('user-name').textContent = displayName;
+                    document.getElementById('user-email').textContent = userData.email || user.email;
+                    
+                    // Handle phone number
+                    const phoneElement = document.getElementById('user-phone');
+                    const addPhoneBtn = document.getElementById('add-phone-btn');
+                    if (userData.phone && userData.phone.trim()) {
+                        phoneElement.textContent = userData.phone;
+                        addPhoneBtn.style.display = 'none';
+                    } else {
+                        phoneElement.textContent = 'Not provided';
+                        phoneElement.style.color = '#999';
+                        addPhoneBtn.style.display = 'inline-block';
+                    }
+                    
+                    // Handle address
+                    const addressElement = document.getElementById('user-address');
+                    const addAddressBtn = document.getElementById('add-address-btn');
+                    if (userData.address && userData.address.trim()) {
+                        addressElement.textContent = userData.address;
+                        addAddressBtn.style.display = 'none';
+                    } else {
+                        addressElement.textContent = 'Not provided';
+                        addressElement.style.color = '#999';
+                        addAddressBtn.style.display = 'inline-block';
+                    }
+                    
+                    // Show complete profile button if data is missing
+                    const completeProfileBtn = document.getElementById('complete-profile-btn');
+                    if ((!userData.phone || !userData.phone.trim()) || (!userData.address || !userData.address.trim())) {
+                        completeProfileBtn.style.display = 'inline-block';
+                    } else {
+                        completeProfileBtn.style.display = 'none';
+                    }
+                    
+                    // Update profile avatar if photo is available
+                    const profileAvatar = document.querySelector('.profile-avatar');
+                    if (userData.photoURL || user.photoURL) {
+                        profileAvatar.innerHTML = `<img src="${userData.photoURL || user.photoURL}" alt="Profile Photo" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">`;
+                    }
+                } else {
+                    // Handle case when user data is not found - use Firebase Auth data
+                    document.getElementById('user-name').textContent = user.displayName || user.email;
+                    document.getElementById('user-email').textContent = user.email;
+                    
+                    // Handle missing phone and address
+                    const phoneElement = document.getElementById('user-phone');
+                    const addPhoneBtn = document.getElementById('add-phone-btn');
+                    phoneElement.textContent = 'Not provided';
+                    phoneElement.style.color = '#999';
+                    addPhoneBtn.style.display = 'inline-block';
+                    
+                    const addressElement = document.getElementById('user-address');
+                    const addAddressBtn = document.getElementById('add-address-btn');
+                    addressElement.textContent = 'Not provided';
+                    addressElement.style.color = '#999';
+                    addAddressBtn.style.display = 'inline-block';
+                    
+                    // Show complete profile button
+                    const completeProfileBtn = document.getElementById('complete-profile-btn');
+                    completeProfileBtn.style.display = 'inline-block';
+                    
+                    // Update profile avatar if photo is available from Firebase Auth
+                    const profileAvatar = document.querySelector('.profile-avatar');
+                    if (user.photoURL) {
+                        profileAvatar.innerHTML = `<img src="${user.photoURL}" alt="Profile Photo" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">`;
+                    }
+                }
+            }).catch(error => {
+                console.error('Error loading user data:', error);
+                // Hide loading state
+                document.getElementById('profile-loading').style.display = 'none';
+                
+                // Instead of showing error, show profile with available data
+                // Only show error if we can't get basic user info
+                if (user && (user.displayName || user.email)) {
+                    // Hide error state and show profile content
+                    document.getElementById('profile-error').style.display = 'none';
+                    document.getElementById('profile-content').style.display = 'block';
+                    
+                    // Show fallback data from Firebase Auth
+                    document.getElementById('user-name').textContent = user.displayName || user.email;
+                    document.getElementById('user-email').textContent = user.email;
+                    
+                    // Handle missing phone and address in error case
+                    const phoneElement = document.getElementById('user-phone');
+                    const addPhoneBtn = document.getElementById('add-phone-btn');
+                    phoneElement.textContent = 'Not provided';
+                    phoneElement.style.color = '#999';
+                    addPhoneBtn.style.display = 'inline-block';
+                    
+                    const addressElement = document.getElementById('user-address');
+                    const addAddressBtn = document.getElementById('add-address-btn');
+                    addressElement.textContent = 'Not provided';
+                    addressElement.style.color = '#999';
+                    addAddressBtn.style.display = 'inline-block';
+                    
+                    // Show complete profile button
+                    const completeProfileBtn = document.getElementById('complete-profile-btn');
+                    completeProfileBtn.style.display = 'inline-block';
+                    
+                    // Update profile avatar if photo is available from Firebase Auth
+                    const profileAvatar = document.querySelector('.profile-avatar');
+                    if (user.photoURL) {
+                        profileAvatar.innerHTML = `<img src="${user.photoURL}" alt="Profile Photo" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">`;
+                    }
+                } else {
+                    // Only show error if we really can't get any user data
+                    document.getElementById('profile-error').style.display = 'block';
+                }
+            });
+            
+            // Add retry button event listener (remove previous listeners first)
+            const retryButton = document.getElementById('retry-profile-load');
+            const newRetryButton = retryButton.cloneNode(true);
+            retryButton.parentNode.replaceChild(newRetryButton, retryButton);
+            newRetryButton.addEventListener('click', function() {
+                loadUserData(user);
+            });
+        }
+        
+        // Load bookings data
+        async function loadBookingsData(userId) {
+            try {
+                console.log('Loading bookings data for user:', userId);
+                
+                // Fetch user bookings from Firestore
+                const bookings = await window.firebaseService.getUserBookings(userId, 10);
+                console.log('Bookings retrieved:', bookings);
+                
+                // Update stats
+                const totalBookings = bookings.length;
+                const pendingBookings = bookings.filter(b => b.status === 'pending').length;
+                const completedBookings = bookings.filter(b => b.status === 'completed' || b.status === 'delivered').length;
+                const loyaltyPoints = completedBookings * 10; // 10 points per completed booking
+                
+                document.getElementById('total-bookings').textContent = totalBookings;
+                document.getElementById('pending-bookings').textContent = pendingBookings;
+                document.getElementById('completed-bookings').textContent = completedBookings;
+                document.getElementById('loyalty-points').textContent = loyaltyPoints;
+                
+                // Update bookings table
+                updateBookingsTable(bookings);
+                
+            } catch (error) {
+                console.error('Failed to load bookings data:', error);
+                // Show placeholder data on error
+                document.getElementById('total-bookings').textContent = '0';
+                document.getElementById('pending-bookings').textContent = '0';
+                document.getElementById('completed-bookings').textContent = '0';
+                document.getElementById('loyalty-points').textContent = '0';
+            }
+        }
+        
+        function updateBookingsTable(bookings) {
+            const tableBody = document.getElementById('bookings-table-body');
+            
+            if (bookings.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" class="text-center">No bookings found. <a href="booking.html">Create your first booking</a></td></tr>';
+                return;
+            }
+            
+            tableBody.innerHTML = bookings.map(booking => {
+                const bookingDate = booking.createdAt ? new Date(booking.createdAt.toDate()).toLocaleDateString() : 'N/A';
+                const deliveryDate = booking.deliveryDate ? new Date(booking.deliveryDate).toLocaleDateString() : 'N/A';
+                const statusClass = getStatusClass(booking.status);
+                const statusIcon = getStatusIcon(booking.status);
+                
+                return `
+                    <tr>
+                        <td><strong>#${booking.id.substring(0, 8).toUpperCase()}</strong></td>
+                        <td>${bookingDate}</td>
+                        <td>${booking.cylinderDisplayName || booking.cylinderType}</td>
+                        <td>${booking.quantity}</td>
+                        <td><span class="status-badge ${statusClass}">${statusIcon} ${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-info" onclick="viewBookingDetails('${booking.id}')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        function getStatusClass(status) {
+            switch (status) {
+                case 'pending': return 'status-pending';
+                case 'confirmed': return 'status-confirmed';
+                case 'processing': return 'status-processing';
+                case 'delivered': return 'status-delivered';
+                case 'completed': return 'status-completed';
+                case 'cancelled': return 'status-cancelled';
+                default: return 'status-pending';
+            }
+        }
+        
+        function getStatusIcon(status) {
+            switch (status) {
+                case 'pending': return '<i class="fas fa-clock"></i>';
+                case 'confirmed': return '<i class="fas fa-check"></i>';
+                case 'processing': return '<i class="fas fa-cog fa-spin"></i>';
+                case 'delivered': return '<i class="fas fa-truck"></i>';
+                case 'completed': return '<i class="fas fa-check-circle"></i>';
+                case 'cancelled': return '<i class="fas fa-times-circle"></i>';
+                default: return '<i class="fas fa-clock"></i>';
+            }
+        }
+        
+        function viewBookingDetails(bookingId) {
+            // For now, just show an alert with booking ID
+            alert(`Viewing details for booking: ${bookingId.substring(0, 8).toUpperCase()}\n\nDetailed booking view coming soon!`);
+        }
+        
+        // Profile editing functionality
+        function setupProfileEditing() {
+            const editProfileBtn = document.getElementById('edit-profile-btn');
+            const completeProfileBtn = document.getElementById('complete-profile-btn');
+            const addPhoneBtn = document.getElementById('add-phone-btn');
+            const addAddressBtn = document.getElementById('add-address-btn');
+            const modal = document.getElementById('edit-profile-modal');
+            const closeModal = document.getElementById('close-profile-modal');
+            const cancelBtn = document.getElementById('cancel-profile-edit');
+            const form = document.getElementById('edit-profile-form');
+            
+            // Open modal for editing profile
+            if (editProfileBtn) {
+                editProfileBtn.addEventListener('click', () => openProfileModal());
+            }
+            
+            if (completeProfileBtn) {
+                completeProfileBtn.addEventListener('click', () => openProfileModal());
+            }
+            
+            if (addPhoneBtn) {
+                addPhoneBtn.addEventListener('click', () => openProfileModal('phone'));
+            }
+            
+            if (addAddressBtn) {
+                addAddressBtn.addEventListener('click', () => openProfileModal('address'));
+            }
+            
+            // Close modal
+            if (closeModal) {
+                closeModal.addEventListener('click', () => closeProfileModal());
+            }
+            
+            if (cancelBtn) {
+                cancelBtn.addEventListener('click', () => closeProfileModal());
+            }
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeProfileModal();
+                }
+            });
+            
+            // Handle form submission
+            if (form) {
+                form.addEventListener('submit', handleProfileUpdate);
+            }
+        }
+        
+        function openProfileModal(focusField = null) {
+            const modal = document.getElementById('edit-profile-modal');
+            const nameField = document.getElementById('edit-name');
+            const emailField = document.getElementById('edit-email');
+            const phoneField = document.getElementById('edit-phone');
+            const addressField = document.getElementById('edit-address');
+            
+            // Get current user data
+            const currentUser = window.firebaseService?.auth?.currentUser;
+            if (!currentUser) {
+                alert('Please log in to edit your profile.');
+                return;
+            }
+            
+            // Populate form with current data
+            nameField.value = document.getElementById('user-name').textContent || '';
+            emailField.value = document.getElementById('user-email').textContent || '';
+            
+            const currentPhone = document.getElementById('user-phone').textContent;
+            phoneField.value = (currentPhone && currentPhone !== 'Not provided') ? currentPhone : '';
+            
+            const currentAddress = document.getElementById('user-address').textContent;
+            addressField.value = (currentAddress && currentAddress !== 'Not provided') ? currentAddress : '';
+            
+            // Show modal
+            modal.style.display = 'block';
+            
+            // Focus on specific field if requested
+            setTimeout(() => {
+                if (focusField === 'phone') {
+                    phoneField.focus();
+                } else if (focusField === 'address') {
+                    addressField.focus();
+                } else {
+                    nameField.focus();
+                }
+            }, 100);
+        }
+        
+        function closeProfileModal() {
+            const modal = document.getElementById('edit-profile-modal');
+            modal.style.display = 'none';
+        }
+        
+        async function handleProfileUpdate(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const submitBtn = form.querySelector('button[type="submit"]');
+            
+            // Show loading state
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            submitBtn.disabled = true;
+            
+            try {
+                const currentUser = window.firebaseService.auth.currentUser;
+                if (!currentUser) {
+                    throw new Error('User not authenticated');
+                }
+                
+                // Prepare update data
+                const updateData = {
+                    fullName: formData.get('name').trim(),
+                    phone: formData.get('phone').trim(),
+                    address: formData.get('address').trim(),
+                    email: currentUser.email
+                };
+                
+                // Update user data in Firestore
+                await window.firebaseService.updateUserData(currentUser.uid, updateData);
+                
+                // Update UI immediately
+                document.getElementById('user-name').textContent = updateData.fullName;
+                
+                // Update phone display
+                const phoneElement = document.getElementById('user-phone');
+                const addPhoneBtn = document.getElementById('add-phone-btn');
+                if (updateData.phone) {
+                    phoneElement.textContent = updateData.phone;
+                    phoneElement.style.color = '';
+                    addPhoneBtn.style.display = 'none';
+                } else {
+                    phoneElement.textContent = 'Not provided';
+                    phoneElement.style.color = '#999';
+                    addPhoneBtn.style.display = 'inline-block';
+                }
+                
+                // Update address display
+                const addressElement = document.getElementById('user-address');
+                const addAddressBtn = document.getElementById('add-address-btn');
+                if (updateData.address) {
+                    addressElement.textContent = updateData.address;
+                    addressElement.style.color = '';
+                    addAddressBtn.style.display = 'none';
+                } else {
+                    addressElement.textContent = 'Not provided';
+                    addressElement.style.color = '#999';
+                    addAddressBtn.style.display = 'inline-block';
+                }
+                
+                // Update complete profile button visibility
+                const completeProfileBtn = document.getElementById('complete-profile-btn');
+                if (updateData.phone && updateData.address) {
+                    completeProfileBtn.style.display = 'none';
+                } else {
+                    completeProfileBtn.style.display = 'inline-block';
+                }
+                
+                // Close modal and show success message
+                closeProfileModal();
+                showSuccessMessage('Profile updated successfully!');
+                
+            } catch (error) {
+                console.error('Error updating profile:', error);
+                alert('Failed to update profile. Please try again.');
+            } finally {
+                // Reset button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+        
+        function showSuccessMessage(message) {
+            // Create and show a temporary success message
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message';
+            successDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            document.body.appendChild(successDiv);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                successDiv.style.animation = 'slideOut 0.3s ease-in';
+                setTimeout(() => {
+                    if (successDiv.parentNode) {
+                        successDiv.parentNode.removeChild(successDiv);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang=\"en\">
+<head>
+    <meta charset=\"UTF-8\">
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+    <title>Razorpay Payment Test - Gas Agency System</title>
+    <link rel=\"stylesheet\" href=\"css/style.css\">
+    <link rel=\"stylesheet\" href=\"css/auth.css\">
+    <link href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css\" rel=\"stylesheet\">
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        
+        .test-section h3 {
+            margin: 0 0 15px 0;
+            color: #495057;
+        }
+        
+        .test-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .test-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .status-pass {
+            background: #28a745;
+        }
+        
+        .status-fail {
+            background: #dc3545;
+        }
+        
+        .status-pending {
+            background: #ffc107;
+        }
+        
+        .test-payment-form {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .amount-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .amount-btn {
+            padding: 10px;
+            border: 2px solid #dee2e6;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .amount-btn:hover {
+            border-color: #007bff;
+            background: #f8f9fa;
+        }
+        
+        .amount-btn.active {
+            border-color: #007bff;
+            background: #007bff;
+            color: white;
+        }
+        
+        .test-results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e7f3ff;
+            border-radius: 10px;
+            border: 1px solid #b8daff;
+        }
+        
+        .test-log {
+            background: #000;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class=\"navbar\">
+        <div class=\"nav-container\">
+            <div class=\"nav-logo\">
+                <i class=\"fas fa-fire\"></i>
+                <span>GasBook - Payment Test</span>
+            </div>
+            <div class=\"nav-menu\">
+                <a href=\"index.html\" class=\"nav-link\">Home</a>
+                <a href=\"booking.html\" class=\"nav-link\">Booking</a>
+                <a href=\"user-dashboard.html\" class=\"nav-link\">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class=\"test-container\">
+        <h1><i class=\"fas fa-vial\"></i> Razorpay Payment Integration Test</h1>
+        <p>This page tests the Razorpay payment integration with the Gas Agency System.</p>
+        
+        <!-- System Status -->
+        <div class=\"test-section\">
+            <h3><i class=\"fas fa-check-circle\"></i> System Status</h3>
+            <div id=\"system-status\">
+                <div class=\"test-item\">
+                    <span><span class=\"status-indicator status-pending\" id=\"firebase-status\"></span>Firebase Service</span>
+                    <span id=\"firebase-status-text\">Checking...</span>
+                </div>
+                <div class=\"test-item\">
+                    <span><span class=\"status-indicator status-pending\" id=\"razorpay-status\"></span>Razorpay SDK</span>
+                    <span id=\"razorpay-status-text\">Checking...</span>
+                </div>
+                <div class=\"test-item\">
+                    <span><span class=\"status-indicator status-pending\" id=\"payment-config-status\"></span>Payment Configuration</span>
+                    <span id=\"payment-config-status-text\">Checking...</span>
+                </div>
+                <div class=\"test-item\">
+                    <span><span class=\"status-indicator status-pending\" id=\"auth-status\"></span>User Authentication</span>
+                    <span id=\"auth-status-text\">Checking...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Configuration -->
+        <div class=\"test-section\">
+            <h3><i class=\"fas fa-cog\"></i> Test Configuration</h3>
+            <div class=\"test-item\">
+                <span>Environment:</span>
+                <span id=\"environment\">-</span>
+            </div>
+            <div class=\"test-item\">
+                <span>Razorpay Key:</span>
+                <span id=\"razorpay-key\">-</span>
+            </div>
+            <div class=\"test-item\">
+                <span>Currency:</span>
+                <span id=\"currency\">-</span>
+            </div>
+            <div class=\"test-item\">
+                <span>Debug Mode:</span>
+                <span id=\"debug-mode\">-</span>
+            </div>
+        </div>
+
+        <!-- Test Payment Form -->
+        <div class=\"test-section\">
+            <h3><i class=\"fas fa-credit-card\"></i> Test Payment</h3>
+            <div class=\"test-payment-form\">
+                <h4>Select Test Amount</h4>
+                <div class=\"amount-selector\">
+                    <div class=\"amount-btn\" data-amount=\"100\">₹100</div>
+                    <div class=\"amount-btn\" data-amount=\"500\">₹500</div>
+                    <div class=\"amount-btn\" data-amount=\"1000\">₹1000</div>
+                    <div class=\"amount-btn\" data-amount=\"2000\">₹2000</div>
+                </div>
+                
+                <div class=\"form-group\">
+                    <label for=\"custom-amount\">Custom Amount (₹)</label>
+                    <input type=\"number\" id=\"custom-amount\" class=\"form-input\" min=\"1\" max=\"50000\" placeholder=\"Enter amount\">
+                </div>
+                
+                <div class=\"form-group\">
+                    <label for=\"test-email\">Test Email</label>
+                    <input type=\"email\" id=\"test-email\" class=\"form-input\" value=\"test@example.com\">
+                </div>
+                
+                <div class=\"form-group\">
+                    <label for=\"test-phone\">Test Phone</label>
+                    <input type=\"tel\" id=\"test-phone\" class=\"form-input\" value=\"9999999999\">
+                </div>
+                
+                <div class=\"form-actions\">
+                    <button type=\"button\" class=\"btn btn-primary\" id=\"test-payment-btn\">
+                        <i class=\"fas fa-play\"></i> Test Payment
+                    </button>
+                    <button type=\"button\" class=\"btn btn-secondary\" id=\"clear-log-btn\">
+                        <i class=\"fas fa-trash\"></i> Clear Log
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Results -->
+        <div class=\"test-results\" style=\"display: none;\" id=\"test-results\">
+            <h3><i class=\"fas fa-chart-line\"></i> Test Results</h3>
+            <div id=\"test-summary\"></div>
+            <div class=\"test-log\" id=\"test-log\"></div>
+        </div>
+    </div>
+
+    <!-- Test Instructions Modal -->
+    <div id=\"instructions-modal\" class=\"modal\" style=\"display: none;\">
+        <div class=\"modal-content\">
+            <div class=\"modal-header\">
+                <h2><i class=\"fas fa-info-circle\"></i> Test Instructions</h2>
+                <span class=\"close\" id=\"close-instructions\">&times;</span>
+            </div>
+            <div class=\"modal-body\">
+                <h3>Test Card Details</h3>
+                <div class=\"test-section\">
+                    <h4>Success Scenarios</h4>
+                    <ul>
+                        <li><strong>Card Number:</strong> 4111 1111 1111 1111</li>
+                        <li><strong>Expiry:</strong> Any future date (e.g., 12/25)</li>
+                        <li><strong>CVV:</strong> Any 3 digits (e.g., 123)</li>
+                        <li><strong>Name:</strong> Any name</li>
+                    </ul>
+                </div>
+                
+                <div class=\"test-section\">
+                    <h4>Failure Scenarios</h4>
+                    <ul>
+                        <li><strong>Card Authentication:</strong> 4000 0000 0000 3220</li>
+                        <li><strong>Insufficient Funds:</strong> 4000 0000 0000 9995</li>
+                        <li><strong>Card Declined:</strong> 4000 0000 0000 0002</li>
+                    </ul>
+                </div>
+                
+                <div class=\"test-section\">
+                    <h4>Test UPI</h4>
+                    <ul>
+                        <li><strong>Success:</strong> success@razorpay</li>
+                        <li><strong>Failure:</strong> failure@razorpay</li>
+                    </ul>
+                </div>
+                
+                <div class=\"test-section\">
+                    <h4>Test Net Banking</h4>
+                    <ul>
+                        <li><strong>Username:</strong> razorpay</li>
+                        <li><strong>Password:</strong> razorpay</li>
+                    </ul>
+                </div>
+            </div>
+            <div class=\"modal-footer\">
+                <button class=\"btn btn-primary\" id=\"start-test\">Start Testing</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Razorpay SDK -->
+    <script src=\"https://checkout.razorpay.com/v1/checkout.js\"></script>
+    
+    <!-- Firebase SDK -->
+    <script src=\"https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js\"></script>
+    <script src=\"https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js\"></script>
+    <script src=\"https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js\"></script>
+
+    <!-- Application Scripts -->
+    <script src=\"js/logger.js\"></script>
+    <script src=\"firebase-config.js\"></script>
+    <script src=\"js/auth.js\"></script>
+    <script src=\"js/payment-config.js\"></script>
+    <script src=\"js/razorpay-service.js\"></script>
+
+    <script>
+        let testLog = [];
+        let selectedAmount = 100;
+        let testResults = {
+            systemCheck: false,
+            paymentInit: false,
+            paymentSuccess: false,
+            errorHandling: false
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            log('Test page loaded', 'info');
+            
+            // Show instructions modal
+            setTimeout(() => {
+                document.getElementById('instructions-modal').style.display = 'block';
+            }, 1000);
+            
+            // Initialize test
+            initializeTest();
+            bindEvents();
+        });
+
+        function bindEvents() {
+            // Amount selection
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedAmount = parseInt(this.dataset.amount);
+                    document.getElementById('custom-amount').value = selectedAmount;
+                    log(`Amount selected: ₹${selectedAmount}`, 'info');
+                });
+            });
+
+            // Custom amount
+            document.getElementById('custom-amount').addEventListener('input', function() {
+                const amount = parseInt(this.value);
+                if (amount > 0) {
+                    selectedAmount = amount;
+                    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+                    log(`Custom amount entered: ₹${selectedAmount}`, 'info');
+                }
+            });
+
+            // Test payment button
+            document.getElementById('test-payment-btn').addEventListener('click', runPaymentTest);
+            
+            // Clear log button
+            document.getElementById('clear-log-btn').addEventListener('click', clearLog);
+            
+            // Modal events
+            document.getElementById('close-instructions').addEventListener('click', () => {
+                document.getElementById('instructions-modal').style.display = 'none';
+            });
+            
+            document.getElementById('start-test').addEventListener('click', () => {
+                document.getElementById('instructions-modal').style.display = 'none';
+                document.querySelector('.amount-btn[data-amount=\"100\"]').click();
+            });
+        }
+
+        async function initializeTest() {
+            log('Initializing test environment...', 'info');
+            
+            // Wait for services to initialize
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Check Firebase
+            await checkFirebaseService();
+            
+            // Check Razorpay
+            await checkRazorpaySDK();
+            
+            // Check Payment Configuration
+            await checkPaymentConfiguration();
+            
+            // Check Authentication
+            await checkAuthentication();
+            
+            log('Test initialization complete', 'success');
+        }
+
+        async function checkFirebaseService() {
+            try {
+                if (typeof window.firebaseService !== 'undefined' && window.firebaseService) {
+                    setStatus('firebase-status', 'pass', 'Connected');
+                    log('Firebase service: OK', 'success');
+                    testResults.systemCheck = true;
+                } else {
+                    throw new Error('Firebase service not available');
+                }
+            } catch (error) {
+                setStatus('firebase-status', 'fail', 'Failed');
+                log(`Firebase service: ${error.message}`, 'error');
+            }
+        }
+
+        async function checkRazorpaySDK() {
+            try {
+                if (typeof Razorpay !== 'undefined') {
+                    setStatus('razorpay-status', 'pass', 'Loaded');
+                    log('Razorpay SDK: OK', 'success');
+                } else {
+                    throw new Error('Razorpay SDK not loaded');
+                }
+            } catch (error) {
+                setStatus('razorpay-status', 'fail', 'Failed');
+                log(`Razorpay SDK: ${error.message}`, 'error');
+            }
+        }
+
+        async function checkPaymentConfiguration() {
+            try {
+                if (typeof window.paymentConfig !== 'undefined' && window.paymentConfig) {
+                    setStatus('payment-config-status', 'pass', 'Configured');
+                    
+                    // Display configuration
+                    document.getElementById('environment').textContent = window.paymentConfig.getEnvironment();
+                    document.getElementById('razorpay-key').textContent = window.paymentConfig.config.razorpay.keyId.substring(0, 12) + '***';
+                    document.getElementById('currency').textContent = window.paymentConfig.config.currency;
+                    document.getElementById('debug-mode').textContent = window.paymentConfig.isDebugMode() ? 'Yes' : 'No';
+                    
+                    log('Payment configuration: OK', 'success');
+                } else {
+                    throw new Error('Payment configuration not available');
+                }
+            } catch (error) {
+                setStatus('payment-config-status', 'fail', 'Failed');
+                log(`Payment configuration: ${error.message}`, 'error');
+            }
+        }
+
+        async function checkAuthentication() {
+            try {
+                // For test purposes, we'll create a mock user if not authenticated
+                if (window.firebaseService && window.firebaseService.auth) {
+                    const user = window.firebaseService.auth.currentUser;
+                    if (user) {
+                        setStatus('auth-status', 'pass', `Authenticated (${user.email})`);
+                        log(`User authentication: OK (${user.email})`, 'success');
+                    } else {
+                        setStatus('auth-status', 'pending', 'Not authenticated (test mode)');
+                        log('User authentication: Not authenticated (using test mode)', 'warning');
+                    }
+                } else {
+                    throw new Error('Auth service not available');
+                }
+            } catch (error) {
+                setStatus('auth-status', 'fail', 'Failed');
+                log(`User authentication: ${error.message}`, 'error');
+            }
+        }
+
+        async function runPaymentTest() {
+            try {
+                const amount = selectedAmount || 100;
+                const email = document.getElementById('test-email').value;
+                const phone = document.getElementById('test-phone').value;
+                
+                log(`Starting payment test for ₹${amount}`, 'info');
+                
+                // Validate inputs
+                if (!email || !phone) {
+                    throw new Error('Email and phone are required');
+                }
+                
+                // Initialize Razorpay service if not already done
+                if (!window.razorpayService) {
+                    log('Initializing Razorpay service...', 'info');
+                    window.razorpayService = new RazorpayService();
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                }
+                
+                // Create test booking data
+                const testBookingData = {
+                    bookingId: `test_${Date.now()}`,
+                    userId: 'test_user_123',
+                    amount: amount,
+                    customerName: 'Test User',
+                    customerEmail: email,
+                    customerPhone: phone,
+                    receipt: `test_receipt_${Date.now()}`,
+                    notes: {
+                        test: true,
+                        environment: window.paymentConfig?.getEnvironment() || 'test'
+                    },
+                    onSuccess: (response) => {
+                        log('Payment successful!', 'success');
+                        log(`Payment ID: ${response.razorpayPaymentId}`, 'info');
+                        log(`Order ID: ${response.razorpayOrderId}`, 'info');
+                        testResults.paymentSuccess = true;
+                        updateTestResults();
+                    },
+                    onError: (error) => {
+                        log('Payment failed', 'error');
+                        log(`Error: ${error.description || error.message}`, 'error');
+                        testResults.errorHandling = true;
+                        updateTestResults();
+                    },
+                    onDismiss: () => {
+                        log('Payment modal dismissed by user', 'warning');
+                        updateTestResults();
+                    }
+                };
+                
+                // Initiate payment
+                log('Initiating Razorpay payment...', 'info');
+                await window.razorpayService.initiatePayment(testBookingData);
+                testResults.paymentInit = true;
+                
+            } catch (error) {
+                log(`Payment test failed: ${error.message}`, 'error');
+                console.error('Payment test error:', error);
+            }
+        }
+
+        function setStatus(elementId, status, text) {
+            const indicator = document.getElementById(elementId);
+            const textElement = document.getElementById(elementId.replace('-status', '-status-text'));
+            
+            indicator.className = `status-indicator status-${status}`;
+            textElement.textContent = text;
+        }
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = {
+                timestamp,
+                message,
+                type
+            };
+            
+            testLog.push(logEntry);
+            updateLogDisplay();
+            
+            // Also log to console
+            console.log(`[${timestamp}] ${message}`);
+        }
+
+        function updateLogDisplay() {
+            const logElement = document.getElementById('test-log');
+            const resultsElement = document.getElementById('test-results');
+            
+            resultsElement.style.display = 'block';
+            
+            logElement.innerHTML = testLog.map(entry => {
+                const color = {
+                    'info': '#00ff00',
+                    'success': '#00ff00',
+                    'warning': '#ffff00',
+                    'error': '#ff0000'
+                }[entry.type] || '#ffffff';
+                
+                return `<div style=\"color: ${color}\">[${entry.timestamp}] ${entry.message}</div>`;
+            }).join('');
+            
+            // Scroll to bottom
+            logElement.scrollTop = logElement.scrollHeight;
+        }
+
+        function updateTestResults() {
+            const summary = document.getElementById('test-summary');
+            const total = Object.keys(testResults).length;
+            const passed = Object.values(testResults).filter(Boolean).length;
+            
+            summary.innerHTML = `
+                <h4>Test Summary: ${passed}/${total} Tests Passed</h4>
+                <ul>
+                    <li>System Check: ${testResults.systemCheck ? '✅' : '❌'}</li>
+                    <li>Payment Initialization: ${testResults.paymentInit ? '✅' : '❌'}</li>
+                    <li>Payment Success: ${testResults.paymentSuccess ? '✅' : '❌'}</li>
+                    <li>Error Handling: ${testResults.errorHandling ? '✅' : '❌'}</li>
+                </ul>
+            `;
+        }
+
+        function clearLog() {
+            testLog = [];
+            updateLogDisplay();
+            log('Test log cleared', 'info');
+        }
+    </script>
+</body>
+</html>

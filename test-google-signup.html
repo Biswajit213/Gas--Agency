@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Google Sign-Up - Gas Agency System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background: #4285f4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            width: 100%;
+            max-width: 300px;
+        }
+        .btn:hover {
+            background: #3367d6;
+        }
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .debug {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .user-info {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Google Sign-Up Test</h1>
+        <p>This page tests Google Sign-Up functionality specifically.</p>
+        
+        <div id="status" class="status info">
+            Ready to test Google Sign-Up...
+        </div>
+
+        <div class="test-buttons">
+            <button id="testGoogleSignUp" class="btn">🚀 Test Google Sign-Up</button>
+            <button id="testGoogleSignIn" class="btn">🔑 Test Google Sign-In</button>
+            <button id="checkFirebase" class="btn" style="background: #28a745;">🔍 Check Firebase Status</button>
+            <button id="signOut" class="btn" style="background: #dc3545;">🚪 Sign Out</button>
+        </div>
+
+        <div id="userInfo" class="user-info" style="display: none;">
+            <h3>User Information:</h3>
+            <div id="userDetails"></div>
+        </div>
+
+        <div id="debugInfo">
+            <h3>Debug Log:</h3>
+            <div id="debugLog" class="debug">Click a button to see debug information...</div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="js/logger.js"></script>
+
+    <script>
+        class GoogleSignUpTester {
+            constructor() {
+                this.statusEl = document.getElementById('status');
+                this.userInfoEl = document.getElementById('userInfo');
+                this.userDetailsEl = document.getElementById('userDetails');
+                this.debugLogEl = document.getElementById('debugLog');
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.checkFirebaseInit();
+            }
+
+            bindEvents() {
+                document.getElementById('testGoogleSignUp').addEventListener('click', () => this.testGoogleSignUp());
+                document.getElementById('testGoogleSignIn').addEventListener('click', () => this.testGoogleSignIn());
+                document.getElementById('checkFirebase').addEventListener('click', () => this.checkFirebaseStatus());
+                document.getElementById('signOut').addEventListener('click', () => this.testSignOut());
+            }
+
+            checkFirebaseInit() {
+                try {
+                    this.log('🔍 Checking Firebase initialization...');
+                    
+                    if (typeof firebase === 'undefined') {
+                        this.showStatus('❌ Firebase SDK not loaded!', 'error');
+                        this.log('❌ Firebase SDK not available');
+                        return false;
+                    }
+
+                    if (typeof firebaseService === 'undefined') {
+                        this.showStatus('❌ Firebase service not initialized!', 'error');
+                        this.log('❌ firebaseService not available');
+                        return false;
+                    }
+
+                    this.showStatus('✅ Firebase initialized successfully', 'success');
+                    this.log('✅ Firebase and firebaseService available');
+                    this.log('Firebase config:', firebaseConfig);
+                    return true;
+                } catch (error) {
+                    this.showStatus('❌ Firebase initialization error: ' + error.message, 'error');
+                    this.log('❌ Firebase init error:', error);
+                    return false;
+                }
+            }
+
+            async testGoogleSignUp() {
+                try {
+                    this.showStatus('🚀 Testing Google Sign-Up...', 'info');
+                    this.log('🚀 Starting Google Sign-Up test...');
+
+                    if (!this.checkFirebaseInit()) {
+                        return;
+                    }
+
+                    this.log('📞 Calling firebaseService.signUpWithGoogle()...');
+                    const user = await firebaseService.signUpWithGoogle();
+                    
+                    this.showStatus('✅ Google Sign-Up successful!', 'success');
+                    this.showUserInfo(user);
+                    this.log('✅ Google Sign-Up result:', user);
+                    this.log('🆕 Is new user:', user.isNewUser);
+
+                } catch (error) {
+                    this.showStatus('❌ Google Sign-Up failed: ' + error.message, 'error');
+                    this.log('❌ Google Sign-Up error:', error);
+                    this.log('❌ Error code:', error.code);
+                    this.log('❌ Error details:', error);
+                }
+            }
+
+            async testGoogleSignIn() {
+                try {
+                    this.showStatus('🔑 Testing Google Sign-In...', 'info');
+                    this.log('🔑 Starting Google Sign-In test...');
+
+                    if (!this.checkFirebaseInit()) {
+                        return;
+                    }
+
+                    this.log('📞 Calling firebaseService.signInWithGoogle()...');
+                    const user = await firebaseService.signInWithGoogle();
+                    
+                    this.showStatus('✅ Google Sign-In successful!', 'success');
+                    this.showUserInfo(user);
+                    this.log('✅ Google Sign-In result:', user);
+
+                } catch (error) {
+                    this.showStatus('❌ Google Sign-In failed: ' + error.message, 'error');
+                    this.log('❌ Google Sign-In error:', error);
+                    this.log('❌ Error code:', error.code);
+                }
+            }
+
+            checkFirebaseStatus() {
+                this.log('🔍 Detailed Firebase Status Check:');
+                this.log('- Firebase SDK:', typeof firebase !== 'undefined' ? '✅ Available' : '❌ Not Available');
+                this.log('- Firebase App:', typeof firebase !== 'undefined' && firebase.apps.length > 0 ? '✅ Initialized' : '❌ Not Initialized');
+                this.log('- Firebase Auth:', typeof firebase !== 'undefined' && firebase.auth ? '✅ Available' : '❌ Not Available');
+                this.log('- Firebase Firestore:', typeof firebase !== 'undefined' && firebase.firestore ? '✅ Available' : '❌ Not Available');
+                this.log('- firebaseService:', typeof firebaseService !== 'undefined' ? '✅ Available' : '❌ Not Available');
+                
+                if (typeof firebaseService !== 'undefined') {
+                    this.log('- firebaseService.auth:', firebaseService.auth ? '✅ Available' : '❌ Not Available');
+                    this.log('- firebaseService.db:', firebaseService.db ? '✅ Available' : '❌ Not Available');
+                }
+
+                const currentUser = firebase.auth().currentUser;
+                this.log('- Current User:', currentUser ? `✅ ${currentUser.email}` : '❌ Not signed in');
+            }
+
+            async testSignOut() {
+                try {
+                    this.showStatus('🚪 Signing out...', 'info');
+                    await firebaseService.signOut();
+                    this.showStatus('✅ Signed out successfully', 'success');
+                    this.hideUserInfo();
+                    this.log('✅ Sign out successful');
+                } catch (error) {
+                    this.showStatus('❌ Sign out failed: ' + error.message, 'error');
+                    this.log('❌ Sign out error:', error);
+                }
+            }
+
+            showStatus(message, type) {
+                this.statusEl.textContent = message;
+                this.statusEl.className = `status ${type}`;
+            }
+
+            showUserInfo(user) {
+                this.userInfoEl.style.display = 'block';
+                this.userDetailsEl.innerHTML = `
+                    <p><strong>Name:</strong> ${user.displayName || 'N/A'}</p>
+                    <p><strong>Email:</strong> ${user.email || 'N/A'}</p>
+                    <p><strong>UID:</strong> ${user.uid}</p>
+                    <p><strong>Email Verified:</strong> ${user.emailVerified ? 'Yes' : 'No'}</p>
+                    <p><strong>Provider:</strong> ${user.providerData.map(p => p.providerId).join(', ')}</p>
+                    <p><strong>Is New User:</strong> ${user.isNewUser ? 'Yes' : 'No'}</p>
+                    ${user.photoURL ? `<p><strong>Photo:</strong> <img src="${user.photoURL}" width="50" height="50" style="border-radius: 50%;"></p>` : ''}
+                `;
+            }
+
+            hideUserInfo() {
+                this.userInfoEl.style.display = 'none';
+            }
+
+            log(message, data = null) {
+                const timestamp = new Date().toLocaleTimeString();
+                let logEntry = `[${timestamp}] ${message}`;
+                
+                if (data) {
+                    logEntry += '\n' + JSON.stringify(data, null, 2);
+                }
+                
+                this.debugLogEl.textContent = logEntry + '\n\n' + this.debugLogEl.textContent;
+                console.log(message, data);
+            }
+        }
+
+        // Initialize tester when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new GoogleSignUpTester();
+        });
+    </script>
+</body>
+</html>

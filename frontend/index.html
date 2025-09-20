@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gas Agency System - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-fire"></i>
+                <span>GasBook</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link login-btn">Login</a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="hero-slide active">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <h1>Easy Gas Cylinder Booking</h1>
+                        <p>Book your gas cylinders online with just a few clicks. No more waiting on phone calls!</p>
+                        <div class="hero-buttons">
+                            <a href="register.html" class="btn btn-primary">Get Started</a>
+                            <a href="login.html" class="btn btn-secondary">Login</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-fire-flame-curved"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="hero-slide">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <h1>Fast & Reliable Delivery</h1>
+                        <p>Get your gas cylinders delivered to your doorstep within 24 hours. Track your order in real-time!</p>
+                        <div class="hero-buttons">
+                            <a href="booking.html" class="btn btn-primary">Book Now</a>
+                            <a href="#services" class="btn btn-secondary">Our Services</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-truck-fast"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="hero-slide">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <h1>Safe & Secure Payments</h1>
+                        <p>Multiple payment options with 100% secure transactions. Pay online or cash on delivery!</p>
+                        <div class="hero-buttons">
+                            <a href="register.html" class="btn btn-primary">Join Now</a>
+                            <a href="#about" class="btn btn-secondary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Arrows -->
+            <button class="slider-nav prev" onclick="heroSlider.prevSlide()" aria-label="Previous slide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-nav next" onclick="heroSlider.nextSlide()" aria-label="Next slide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+            <!-- Slider Dots -->
+            <div class="slider-dots">
+                <span class="dot active" onclick="heroSlider.currentSlide(1)" aria-label="Go to slide 1"></span>
+                <span class="dot" onclick="heroSlider.currentSlide(2)" aria-label="Go to slide 2"></span>
+                <span class="dot" onclick="heroSlider.currentSlide(3)" aria-label="Go to slide 3"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Easy Booking</h3>
+                    <p>Book your gas cylinders online 24/7 without any hassle</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick and reliable delivery to your doorstep</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Multiple Payment Options</h3>
+                    <p>Pay via cash on delivery or digital payments</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-history"></i>
+                    <h3>Booking History</h3>
+                    <p>Track all your bookings and delivery status</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About GasBook</h2>
+                    <p>GasBook is a modern gas cylinder booking system that eliminates the traditional hassles of phone bookings. Our platform provides a seamless experience for customers to book gas cylinders online.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 12 cylinders allocated per year</li>
+                        <li><i class="fas fa-check"></i> Real-time booking status</li>
+                        <li><i class="fas fa-check"></i> Email notifications</li>
+                        <li><i class="fas fa-check"></i> Secure payment options</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-gas-pump"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 9876543210</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@gasbook.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Gas Street, City, State 12345</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-fire"></i>
+                        <span>GasBook</span>
+                    </div>
+                    <p>Making gas cylinder booking simple and convenient.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="admin-login.html">Admin Login</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GasBook. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Application Scripts - Load Logger first! -->
+    <script src="js/logger.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

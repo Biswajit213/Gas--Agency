@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Gas Agency System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🔥 GasBook</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="booking.html" class="nav-link">Book Gas</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" id="notifications-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <h1>Welcome to Your Dashboard</h1>
+            <p>Manage your gas bookings and profile</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-content">
+        <div class="container">
+            <!-- Profile Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-user"></i> Profile Information</h2>
+                </div>
+                <div class="card-body">
+                    <div id="profile-loading" class="text-center" style="display: block;">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p>Loading profile data...</p>
+                    </div>
+                    <div id="profile-content" class="profile-info" style="display: none;">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h3 id="user-name">Loading...</h3>
+                            <div class="profile-field">
+                                <label><i class="fas fa-envelope"></i> Email:</label>
+                                <span id="user-email">Loading...</span>
+                            </div>
+                            <div class="profile-field">
+                                <label><i class="fas fa-phone"></i> Phone:</label>
+                                <span id="user-phone">Loading...</span>
+                                <button id="add-phone-btn" class="btn btn-sm btn-outline-primary" style="display: none;">
+                                    <i class="fas fa-plus"></i> Add Phone
+                                </button>
+                            </div>
+                            <div class="profile-field">
+                                <label><i class="fas fa-map-marker-alt"></i> Address:</label>
+                                <span id="user-address">Loading...</span>
+                                <button id="add-address-btn" class="btn btn-sm btn-outline-primary" style="display: none;">
+                                    <i class="fas fa-plus"></i> Add Address
+                                </button>
+                            </div>
+                            <div class="profile-actions">
+                                <button id="edit-profile-btn" class="btn btn-secondary">
+                                    <i class="fas fa-edit"></i> Edit Profile
+                                </button>
+                                <button id="complete-profile-btn" class="btn btn-primary" style="display: none;">
+                                    <i class="fas fa-user-plus"></i> Complete Profile
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Bookings -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-history"></i> Recent Bookings</h2>
+                </div>
+                <div class="card-body">
+                    <div id="bookings-loading" class="text-center">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p>Loading your bookings...</p>
+                    </div>
+                    <div id="bookings-content" style="display: none;">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Date</th>
+                                        <th>Cylinder Type</th>
+                                        <th>Amount</th>
+                                        <th>Payment Status</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookings-table-body">
+                                    <!-- Bookings will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="no-bookings" style="display: none;" class="text-center">
+                        <i class="fas fa-clipboard-list fa-3x" style="color: #ccc; margin-bottom: 20px;"></i>
+                        <p>No bookings found. <a href="booking.html">Make your first booking!</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GasBook</h3>
+                    <p>Your trusted gas booking platform</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#bookings">My Bookings</a></li>
+                        <li><a href="#profile">Profile</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-phone"></i> 1-800-GAS-BOOK</p>
+                    <p><i class="fas fa-envelope"></i> support@gasbook.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 GasBook. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-edit"></i> Edit Profile</h2>
+                <span class="close" id="close-profile-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="edit-profile-form">
+                    <div class="form-group">
+                        <label for="edit-name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="edit-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="edit-email" name="email" readonly>
+                        <small class="form-text">Email cannot be changed</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-phone"><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="edit-phone" name="phone" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-address"><i class="fas fa-map-marker-alt"></i> Address</label>
+                        <textarea id="edit-address" name="address" rows="3" placeholder="Enter your complete address"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancel-profile-edit" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/logger.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure Firebase service is initialized
+            initializeFirebaseWithRetry();
+            
+            // Check authentication
+            window.firebaseService.auth.onAuthStateChanged(function(user) {
+                if (user) {
+                    console.log('User is signed in:', user.email);
+                    loadUserData(user);
+                    loadUserBookings(user.uid);
+                } else {
+                    console.log('User is not signed in, redirecting to login');
+                    window.location.href = 'login.html';
+                }
+            });
+
+            // Logout functionality
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.firebaseService.auth.signOut().then(() => {
+                        console.log('User signed out successfully');
+                        window.location.href = 'login.html';
+                    }).catch((error) => {
+                        console.error('Error signing out:', error);
+                        alert('Error signing out. Please try again.');
+                    });
+                });
+            }
+
+            // Notifications button
+            const notificationsBtn = document.getElementById('notifications-btn');
+            if (notificationsBtn) {
+                notificationsBtn.addEventListener('click', function() {
+                    alert('Notifications feature coming soon!');
+                });
+            }
+            
+            // Mobile menu toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Profile editing functionality
+            setupProfileEditing();
+        });
+        
+        async function initializeFirebaseWithRetry(maxRetries = 5) {
+            let retries = 0;
+            
+            while (retries < maxRetries) {
+                try {
+                    // Check if Firebase service exists and is functional
+                    if (window.firebaseService && 
+                        typeof window.firebaseService.updateUserData === 'function' && 
+                        window.firebaseService.auth) {
+                        console.log('Firebase service is ready');
+                        return true;
+                    }
+                    
+                    // Wait a bit and retry
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    retries++;
+                    console.log(`Firebase service not ready, retry ${retries}/${maxRetries}`);
+                    
+                } catch (error) {
+                    console.error('Error checking Firebase service:', error);
+                    retries++;
+                }
+            }
+            
+            console.error('Firebase service failed to initialize after retries');
+            return false;
+        }
+        
+        // Load user profile data - SIMPLIFIED VERSION WITHOUT ERROR MESSAGE
+        async function loadUserData(user) {
+            console.log('Loading user data for:', user.uid, user.email);
+            
+            // Show loading state
+            document.getElementById('profile-loading').style.display = 'block';
+            document.getElementById('profile-content').style.display = 'none';
+            
+            // Initialize Firebase service if needed
+            if (typeof firebaseService === 'undefined') {
+                console.log('Creating new FirebaseService instance');
+                window.firebaseService = new FirebaseService();
+            }
+            
+            let userData = null;
+            
+            // Try to get user data from Firestore (with timeout)
+            try {
+                const timeoutPromise = new Promise((_, reject) => {
+                    setTimeout(() => reject(new Error('Request timeout')), 5000);
+                });
+                
+                userData = await Promise.race([
+                    window.firebaseService.getUserData(user.uid),
+                    timeoutPromise
+                ]);
+                
+                console.log('Successfully retrieved user data from Firestore:', userData);
+            } catch (error) {
+                console.warn('Could not fetch user data from Firestore, using fallback:', error.message);
+                // Continue with null userData - we'll use Firebase Auth data
+            }
+            
+            // Always show profile content (never show error)
+            document.getElementById('profile-loading').style.display = 'none';
+            document.getElementById('profile-content').style.display = 'block';
+            
+            if (userData) {
+                // Use Firestore data
+                console.log('Using Firestore user data');
+                displayUserProfile(userData, user);
+            } else {
+                // Use Firebase Auth data as fallback
+                console.log('Using Firebase Auth fallback data');
+                displayUserProfile(null, user);
+            }
+        }
+        
+        function displayUserProfile(userData, user) {
+            try {
+                // Determine display name
+                let displayName = '';
+                if (userData) {
+                    displayName = userData.fullName || userData.displayName || 
+                                (userData.firstName && userData.lastName ? userData.firstName + ' ' + userData.lastName : userData.firstName) ||
+                                user.displayName || user.email;
+                } else {
+                    displayName = user.displayName || user.email;
+                }
+                
+                // Update name and email safely
+                const nameElement = document.getElementById('user-name');
+                const emailElement = document.getElementById('user-email');
+                
+                if (nameElement) {
+                    nameElement.textContent = displayName;
+                }
+                if (emailElement) {
+                    emailElement.textContent = (userData && userData.email) || user.email;
+                }
+                
+                // Handle phone number
+                const phoneElement = document.getElementById('user-phone');
+                const addPhoneBtn = document.getElementById('add-phone-btn');
+                
+                if (phoneElement && addPhoneBtn) {
+                    if (userData && userData.phone && userData.phone.trim()) {
+                        phoneElement.textContent = userData.phone;
+                        phoneElement.style.color = '';
+                        addPhoneBtn.style.display = 'none';
+                    } else {
+                        phoneElement.textContent = 'Not provided';
+                        phoneElement.style.color = '#999';
+                        addPhoneBtn.style.display = 'inline-block';
+                    }
+                }
+                
+                // Handle address
+                const addressElement = document.getElementById('user-address');
+                const addAddressBtn = document.getElementById('add-address-btn');
+                
+                if (addressElement && addAddressBtn) {
+                    if (userData && userData.address && userData.address.trim()) {
+                        addressElement.textContent = userData.address;
+                        addressElement.style.color = '';
+                        addAddressBtn.style.display = 'none';
+                    } else {
+                        addressElement.textContent = 'Not provided';
+                        addressElement.style.color = '#999';
+                        addAddressBtn.style.display = 'inline-block';
+                    }
+                }
+                
+                // Show complete profile button if data is missing
+                const completeProfileBtn = document.getElementById('complete-profile-btn');
+                if (completeProfileBtn) {
+                    const hasPhone = userData && userData.phone && userData.phone.trim();
+                    const hasAddress = userData && userData.address && userData.address.trim();
+                    
+                    if (!hasPhone || !hasAddress) {
+                        completeProfileBtn.style.display = 'inline-block';
+                    } else {
+                        completeProfileBtn.style.display = 'none';
+                    }
+                }
+                
+                // Update profile avatar
+                const profileAvatar = document.querySelector('.profile-avatar');
+                if (profileAvatar) {
+                    const photoURL = (userData && userData.photoURL) || user.photoURL;
+                    if (photoURL) {
+                        profileAvatar.innerHTML = `<img src="${photoURL}" alt="Profile Photo" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">`;
+                    }
+                }
+                
+                console.log('Profile UI updated successfully');
+                
+            } catch (error) {
+                console.error('Error displaying user profile:', error);
+            }
+        }
+
+        async function loadUserBookings(uid) {
+            try {
+                const bookings = await window.firebaseService.getUserBookings(uid, 5);
+                
+                document.getElementById('bookings-loading').style.display = 'none';
+                
+                if (bookings && bookings.length > 0) {
+                    document.getElementById('bookings-content').style.display = 'block';
+                    document.getElementById('no-bookings').style.display = 'none';
+                    displayBookings(bookings);
+                } else {
+                    document.getElementById('bookings-content').style.display = 'none';
+                    document.getElementById('no-bookings').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+                document.getElementById('bookings-loading').style.display = 'none';
+                document.getElementById('no-bookings').style.display = 'block';
+            }
+        }
+
+        function displayBookings(bookings) {
+            const tbody = document.getElementById('bookings-table-body');
+            tbody.innerHTML = bookings.map(booking => {
+                const date = booking.createdAt ? new Date(booking.createdAt.seconds * 1000).toLocaleDateString() : 'N/A';
+                const amount = booking.totalAmount ? `₹${booking.totalAmount}` : 'N/A';
+                const paymentStatus = booking.paymentStatus || 'pending';
+                
+                return `
+                    <tr>
+                        <td>${booking.id.substring(0, 8).toUpperCase()}</td>
+                        <td>${date}</td>
+                        <td>${booking.cylinderDisplayName || booking.cylinderType || 'Standard'}</td>
+                        <td><strong>${amount}</strong></td>
+                        <td>
+                            <span class="payment-status ${paymentStatus}">
+                                ${getPaymentStatusIcon(paymentStatus)} ${getPaymentStatusText(paymentStatus)}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge ${getStatusClass(booking.status)}">
+                                ${getStatusIcon(booking.status)} ${booking.status}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-info" onclick="viewBookingDetails('${booking.id}')" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                ${getPaymentActionButton(booking)}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        function getPaymentStatusIcon(status) {
+            switch (status) {
+                case 'paid': return '<i class="fas fa-check-circle"></i>';
+                case 'pending': return '<i class="fas fa-clock"></i>';
+                case 'failed': return '<i class="fas fa-times-circle"></i>';
+                case 'refunded': return '<i class="fas fa-undo"></i>';
+                case 'processing': return '<i class="fas fa-spinner fa-spin"></i>';
+                default: return '<i class="fas fa-question-circle"></i>';
+            }
+        }
+        
+        function getPaymentStatusText(status) {
+            switch (status) {
+                case 'paid': return 'Paid';
+                case 'pending': return 'Pending';
+                case 'failed': return 'Failed';
+                case 'refunded': return 'Refunded';
+                case 'processing': return 'Processing';
+                default: return 'Unknown';
+            }
+        }
+        
+        function getPaymentActionButton(booking) {
+            const paymentStatus = booking.paymentStatus || 'pending';
+            const paymentMethod = booking.paymentMethod;
+            
+            if (paymentMethod === 'razorpay' && (paymentStatus === 'pending' || paymentStatus === 'failed')) {
+                return `
+                    <button class="btn btn-sm btn-success" onclick="retryPayment('${booking.id}')" title="Pay Now">
+                        <i class="fas fa-credit-card"></i>
+                    </button>
+                `;
+            }
+            
+            if (paymentStatus === 'paid' && booking.status !== 'cancelled') {
+                return `
+                    <button class="btn btn-sm btn-secondary" onclick="downloadReceipt('${booking.id}')" title="Download Receipt">
+                        <i class="fas fa-download"></i>
+                    </button>
+                `;
+            }
+            
+            return '';
+        }
+        
+        function getStatusClass(status) {
+            switch (status) {
+                case 'pending': return 'status-pending';
+                case 'confirmed': return 'status-confirmed';
+                case 'processing': return 'status-processing';
+                case 'delivered': return 'status-delivered';
+                case 'completed': return 'status-completed';
+                case 'cancelled': return 'status-cancelled';
+                default: return 'status-pending';
+            }
+        }
+        
+        function getStatusIcon(status) {
+            switch (status) {
+                case 'pending': return '<i class="fas fa-clock"></i>';
+                case 'confirmed': return '<i class="fas fa-check"></i>';
+                case 'processing': return '<i class="fas fa-cog fa-spin"></i>';
+                case 'delivered': return '<i class="fas fa-truck"></i>';
+                case 'completed': return '<i class="fas fa-check-circle"></i>';
+                case 'cancelled': return '<i class="fas fa-times-circle"></i>';
+                default: return '<i class="fas fa-clock"></i>';
+            }
+        }
+        
+        function viewBookingDetails(bookingId) {
+            // Create detailed booking modal
+            showBookingDetailsModal(bookingId);
+        }
+        
+        async function showBookingDetailsModal(bookingId) {
+            try {
+                // Get booking details from Firebase
+                const booking = await window.firebaseService.getBookingById(bookingId);
+                if (!booking) {
+                    alert('Booking not found');
+                    return;
+                }
+                
+                // Get payment details if available
+                let paymentDetails = null;
+                try {
+                    paymentDetails = await window.firebaseService.getPaymentByBookingId(bookingId);
+                } catch (error) {
+                    console.warn('Could not fetch payment details:', error);
+                }
+                
+                // Create modal content
+                const modalHtml = createBookingDetailsModal(booking, paymentDetails);
+                
+                // Remove existing modal if any
+                const existingModal = document.getElementById('booking-details-modal');
+                if (existingModal) {
+                    existingModal.remove();
+                }
+                
+                // Add modal to DOM
+                document.body.insertAdjacentHTML('beforeend', modalHtml);
+                
+                // Show modal
+                const modal = document.getElementById('booking-details-modal');
+                modal.style.display = 'block';
+                
+                // Add event listeners
+                const closeBtn = modal.querySelector('.close');
+                const closeButton = modal.querySelector('.modal-close-btn');
+                
+                closeBtn.addEventListener('click', () => modal.remove());
+                closeButton.addEventListener('click', () => modal.remove());
+                
+                // Close on outside click
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.remove();
+                    }
+                });
+                
+            } catch (error) {
+                console.error('Error showing booking details:', error);
+                alert('Error loading booking details. Please try again.');
+            }
+        }
+        
+        function createBookingDetailsModal(booking, paymentDetails) {
+            const bookingDate = booking.createdAt ? new Date(booking.createdAt.seconds * 1000).toLocaleDateString('en-IN', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            }) : 'N/A';
+            
+            const deliveryDate = booking.deliveryDate ? new Date(booking.deliveryDate).toLocaleDateString('en-IN', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            }) : 'N/A';
+            
+            return `
+                <div id="booking-details-modal" class="modal" style="display: block;">
+                    <div class="modal-content" style="max-width: 600px; margin: 2% auto;">
+                        <div class="modal-header">
+                            <h2><i class="fas fa-file-alt"></i> Booking Details</h2>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div class="booking-detail-card">
+                                <div class="detail-section">
+                                    <h3><i class="fas fa-info-circle"></i> Booking Information</h3>
+                                    <div class="detail-grid">
+                                        <div class="detail-item">
+                                            <label>Booking ID:</label>
+                                            <span><strong>${booking.id.substring(0, 8).toUpperCase()}</strong></span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Booking Date:</label>
+                                            <span>${bookingDate}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Status:</label>
+                                            <span class="status-badge ${getStatusClass(booking.status)}">
+                                                ${getStatusIcon(booking.status)} ${booking.status}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h3><i class="fas fa-gas-pump"></i> Cylinder Details</h3>
+                                    <div class="detail-grid">
+                                        <div class="detail-item">
+                                            <label>Type:</label>
+                                            <span>${booking.cylinderDisplayName || booking.cylinderType}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Quantity:</label>
+                                            <span>${booking.quantity}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Unit Price:</label>
+                                            <span>₹${booking.unitPrice}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h3><i class="fas fa-map-marker-alt"></i> Delivery Information</h3>
+                                    <div class="detail-grid">
+                                        <div class="detail-item">
+                                            <label>Address:</label>
+                                            <span>${booking.deliveryAddress}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Pincode:</label>
+                                            <span>${booking.pincode}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Phone:</label>
+                                            <span>${booking.contactPhone}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Delivery Date:</label>
+                                            <span>${deliveryDate}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Time Slot:</label>
+                                            <span>${getTimeSlotText(booking.deliveryTime)}</span>
+                                        </div>
+                                    </div>
+                                    ${booking.specialInstructions ? `
+                                        <div class="detail-item full-width">
+                                            <label>Special Instructions:</label>
+                                            <span>${booking.specialInstructions}</span>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h3><i class="fas fa-receipt"></i> Payment Details</h3>
+                                    <div class="payment-summary">
+                                        <div class="payment-summary-row">
+                                            <span>Subtotal:</span>
+                                            <span>₹${booking.subtotal || booking.unitPrice * booking.quantity}</span>
+                                        </div>
+                                        <div class="payment-summary-row">
+                                            <span>Delivery Charges:</span>
+                                            <span>₹${booking.deliveryCharge || 50}</span>
+                                        </div>
+                                        <div class="payment-summary-row total">
+                                            <span><strong>Total Amount:</strong></span>
+                                            <span><strong>₹${booking.totalAmount}</strong></span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-grid">
+                                        <div class="detail-item">
+                                            <label>Payment Method:</label>
+                                            <span>${getPaymentMethodText(booking.paymentMethod)}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <label>Payment Status:</label>
+                                            <span class="payment-status ${booking.paymentStatus || 'pending'}">
+                                                ${getPaymentStatusIcon(booking.paymentStatus || 'pending')} 
+                                                ${getPaymentStatusText(booking.paymentStatus || 'pending')}
+                                            </span>
+                                        </div>
+                                        ${paymentDetails ? `
+                                            <div class="detail-item">
+                                                <label>Transaction ID:</label>
+                                                <span class="transaction-id">${paymentDetails.razorpayPaymentId || 'N/A'}</span>
+                                            </div>
+                                            ${paymentDetails.createdAt ? `
+                                                <div class="detail-item">
+                                                    <label>Payment Date:</label>
+                                                    <span>${new Date(paymentDetails.createdAt.seconds * 1000).toLocaleDateString('en-IN')}</span>
+                                                </div>
+                                            ` : ''}
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            ${getModalActionButtons(booking, paymentDetails)}
+                            <button class="btn btn-secondary modal-close-btn">Close</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function getTimeSlotText(timeSlot) {
+            const slots = {
+                'morning': 'Morning (9:00 AM - 12:00 PM)',
+                'afternoon': 'Afternoon (12:00 PM - 4:00 PM)',
+                'evening': 'Evening (4:00 PM - 7:00 PM)'
+            };
+            return slots[timeSlot] || timeSlot;
+        }
+        
+        function getPaymentMethodText(method) {
+            const methods = {
+                'cod': 'Cash on Delivery',
+                'razorpay': 'Online Payment (Razorpay)',
+                'upi': 'UPI Payment',
+                'online': 'Online Payment'
+            };
+            return methods[method] || method;
+        }
+        
+        function getModalActionButtons(booking, paymentDetails) {
+            let buttons = '';
+            
+            // Retry payment button for failed/pending Razorpay payments
+            if (booking.paymentMethod === 'razorpay' && 
+                (booking.paymentStatus === 'pending' || booking.paymentStatus === 'failed')) {
+                buttons += `
+                    <button class="btn btn-success" onclick="retryPayment('${booking.id}')">
+                        <i class="fas fa-credit-card"></i> Pay Now
+                    </button>
+                `;
+            }
+            
+            // Download receipt for paid orders
+            if (booking.paymentStatus === 'paid') {
+                buttons += `
+                    <button class="btn btn-primary" onclick="downloadReceipt('${booking.id}')">
+                        <i class="fas fa-download"></i> Download Receipt
+                    </button>
+                `;
+            }
+            
+            // Cancel booking for pending orders
+            if (booking.status === 'pending' && booking.paymentStatus !== 'paid') {
+                buttons += `
+                    <button class="btn btn-danger" onclick="cancelBooking('${booking.id}')">
+                        <i class="fas fa-times"></i> Cancel Booking
+                    </button>
+                `;
+            }
+            
+            return buttons;
+        }
+        
+        async function retryPayment(bookingId) {
+            try {
+                // Get booking details
+                const booking = await window.firebaseService.getBookingById(bookingId);
+                if (!booking) {
+                    alert('Booking not found');
+                    return;
+                }
+                
+                // Redirect to payment
+                const paymentUrl = `booking.html?retry=${bookingId}`;
+                window.location.href = paymentUrl;
+                
+            } catch (error) {
+                console.error('Error retrying payment:', error);
+                alert('Error initiating payment. Please try again.');
+            }
+        }
+        
+        function downloadReceipt(bookingId) {
+            // Generate and download receipt
+            alert(`Receipt download for booking ${bookingId.substring(0, 8).toUpperCase()} will be implemented soon.`);
+        }
+        
+        function cancelBooking(bookingId) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                // Implement booking cancellation
+                alert(`Booking cancellation for ${bookingId.substring(0, 8).toUpperCase()} will be implemented soon.`);
+            }
+        }
+        
+        // Profile editing functionality
+        function setupProfileEditing() {
+            const editProfileBtn = document.getElementById('edit-profile-btn');
+            const completeProfileBtn = document.getElementById('complete-profile-btn');
+            const addPhoneBtn = document.getElementById('add-phone-btn');
+            const addAddressBtn = document.getElementById('add-address-btn');
+            const modal = document.getElementById('edit-profile-modal');
+            const closeModal = document.getElementById('close-profile-modal');
+            const cancelBtn = document.getElementById('cancel-profile-edit');
+            const form = document.getElementById('edit-profile-form');
+            
+            // Open modal for editing profile
+            if (editProfileBtn) {
+                editProfileBtn.addEventListener('click', () => openProfileModal());
+            }
+            
+            if (completeProfileBtn) {
+                completeProfileBtn.addEventListener('click', () => openProfileModal());
+            }
+            
+            if (addPhoneBtn) {
+                addPhoneBtn.addEventListener('click', () => openProfileModal('phone'));
+            }
+            
+            if (addAddressBtn) {
+                addAddressBtn.addEventListener('click', () => openProfileModal('address'));
+            }
+            
+            // Close modal
+            if (closeModal) {
+                closeModal.addEventListener('click', () => closeProfileModal());
+            }
+            
+            if (cancelBtn) {
+                cancelBtn.addEventListener('click', () => closeProfileModal());
+            }
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeProfileModal();
+                }
+            });
+            
+            // Handle form submission
+            if (form) {
+                form.addEventListener('submit', handleProfileUpdate);
+            }
+        }
+        
+        function openProfileModal(focusField = null) {
+            const modal = document.getElementById('edit-profile-modal');
+            const nameField = document.getElementById('edit-name');
+            const emailField = document.getElementById('edit-email');
+            const phoneField = document.getElementById('edit-phone');
+            const addressField = document.getElementById('edit-address');
+            
+            // Get current user data
+            const currentUser = window.firebaseService?.auth?.currentUser;
+            if (!currentUser) {
+                alert('Please log in to edit your profile.');
+                return;
+            }
+            
+            // Populate form with current data
+            nameField.value = document.getElementById('user-name').textContent || '';
+            emailField.value = document.getElementById('user-email').textContent || '';
+            
+            const currentPhone = document.getElementById('user-phone').textContent;
+            phoneField.value = (currentPhone && currentPhone !== 'Not provided') ? currentPhone : '';
+            
+            const currentAddress = document.getElementById('user-address').textContent;
+            addressField.value = (currentAddress && currentAddress !== 'Not provided') ? currentAddress : '';
+            
+            // Show modal
+            modal.style.display = 'block';
+            
+            // Focus on specific field if requested
+            setTimeout(() => {
+                if (focusField === 'phone') {
+                    phoneField.focus();
+                } else if (focusField === 'address') {
+                    addressField.focus();
+                } else {
+                    nameField.focus();
+                }
+            }, 100);
+        }
+        
+        function closeProfileModal() {
+            const modal = document.getElementById('edit-profile-modal');
+            modal.style.display = 'none';
+        }
+        
+        async function handleProfileUpdate(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const submitBtn = form.querySelector('button[type="submit"]');
+            
+            // Show loading state
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            submitBtn.disabled = true;
+            
+            try {
+                // Validate Firebase service
+                if (!window.firebaseService) {
+                    throw new Error('Firebase service not initialized. Please refresh the page.');
+                }
+                
+                // Check if Firebase service is properly initialized
+                if (typeof window.firebaseService.updateUserData !== 'function') {
+                    throw new Error('Firebase service not properly initialized. Please refresh the page.');
+                }
+                
+                const currentUser = window.firebaseService.auth?.currentUser;
+                if (!currentUser) {
+                    throw new Error('User not authenticated. Please log in again.');
+                }
+                
+                console.log('Starting profile update for user:', currentUser.uid);
+                
+                // Prepare and validate update data
+                const fullName = formData.get('name')?.trim() || '';
+                const phone = formData.get('phone')?.trim() || '';
+                const address = formData.get('address')?.trim() || '';
+                
+                if (!fullName) {
+                    throw new Error('Full name is required.');
+                }
+                
+                // Validate phone number if provided
+                if (phone && !/^[+]?[\d\s\-\(\)]{10,}$/.test(phone)) {
+                    throw new Error('Please enter a valid phone number.');
+                }
+                
+                const updateData = {
+                    fullName: fullName,
+                    phone: phone,
+                    address: address,
+                    email: currentUser.email,
+                    updatedAt: new Date().toISOString()
+                };
+                
+                console.log('Update data prepared:', updateData);
+                
+                // Update user data in Firestore with timeout
+                const updatePromise = window.firebaseService.updateUserData(currentUser.uid, updateData);
+                const timeoutPromise = new Promise((_, reject) => {
+                    setTimeout(() => reject(new Error('Update timeout. Please check your internet connection.')), 10000);
+                });
+                
+                await Promise.race([updatePromise, timeoutPromise]);
+                
+                console.log('Profile updated successfully in Firebase');
+                
+                // Update UI immediately
+                displayUserProfile(updateData, currentUser);
+                
+                // Close modal and show success message
+                closeProfileModal();
+                showSuccessMessage('Profile updated successfully!');
+                
+                // Optional: Refresh user data from server to confirm
+                try {
+                    const refreshedData = await window.firebaseService.getUserData(currentUser.uid);
+                    if (refreshedData) {
+                        console.log('Profile data confirmed on server:', refreshedData);
+                        displayUserProfile(refreshedData, currentUser);
+                    }
+                } catch (refreshError) {
+                    console.warn('Could not refresh profile data:', refreshError);
+                }
+                
+            } catch (error) {
+                console.error('Error updating profile:', error);
+                
+                // Show specific error messages
+                let errorMessage = 'Failed to update profile. ';
+                if (error.message.includes('permission-denied')) {
+                    errorMessage += 'You do not have permission to update this profile.';
+                } else if (error.message.includes('network')) {
+                    errorMessage += 'Please check your internet connection and try again.';
+                } else if (error.message.includes('timeout')) {
+                    errorMessage += 'The request timed out. Please try again.';
+                } else {
+                    errorMessage += error.message || 'Please try again later.';
+                }
+                
+                alert(errorMessage);
+            } finally {
+                // Reset button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+        
+        function showSuccessMessage(message) {
+            // Create and show a temporary success message
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message';
+            successDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            document.body.appendChild(successDiv);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                successDiv.style.animation = 'slideOut 0.3s ease-in';
+                setTimeout(() => {
+                    if (successDiv.parentNode) {
+                        successDiv.parentNode.removeChild(successDiv);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // Debug function to check Firebase status
+        function debugFirebaseStatus() {
+            console.log('=== Firebase Debug Info ===');
+            console.log('Firebase service exists:', !!window.firebaseService);
+            console.log('Firebase auth exists:', !!(window.firebaseService?.auth));
+            console.log('Firebase db exists:', !!(window.firebaseService?.db));
+            console.log('Update function exists:', typeof window.firebaseService?.updateUserData);
+            
+            if (window.firebaseService?.auth?.currentUser) {
+                console.log('Current user:', window.firebaseService.auth.currentUser.uid);
+                console.log('User email:', window.firebaseService.auth.currentUser.email);
+            } else {
+                console.log('No current user');
+            }
+            
+            // Test Firestore connection
+            if (window.firebaseService?.db) {
+                window.firebaseService.db.doc('test/connection').get()
+                    .then(() => console.log('Firestore connection: OK'))
+                    .catch(error => console.log('Firestore connection error:', error));
+            }
+        }
+    </script>
+</body>
+</html>

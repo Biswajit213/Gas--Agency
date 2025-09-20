@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Debug - Gas Agency System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .debug-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .debug-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        
+        .debug-section h3 {
+            margin: 0 0 15px 0;
+            color: #495057;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .status-pass { background: #28a745; }
+        .status-fail { background: #dc3545; }
+        .status-pending { background: #ffc107; }
+        
+        .debug-log {
+            background: #000;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        
+        .test-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-fire"></i>
+                <span>GasBook - Profile Debug</span>
+            </div>
+            <div class="nav-menu">
+                <a href="user-dashboard.html" class="nav-link">Dashboard</a>
+                <a href="index.html" class="nav-link">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="debug-container">
+        <h1><i class="fas fa-bug"></i> Profile Saving Debug Tool</h1>
+        <p>This page helps diagnose issues with profile data not saving.</p>
+        
+        <!-- System Status -->
+        <div class="debug-section">
+            <h3><i class="fas fa-check-circle"></i> System Status</h3>
+            <div id="system-status">
+                <div class="status-item">
+                    <span><span class="status-indicator status-pending" id="firebase-status"></span>Firebase Service</span>
+                    <span id="firebase-status-text">Checking...</span>
+                </div>
+                <div class="status-item">
+                    <span><span class="status-indicator status-pending" id="auth-status"></span>User Authentication</span>
+                    <span id="auth-status-text">Checking...</span>
+                </div>
+                <div class="status-item">
+                    <span><span class="status-indicator status-pending" id="firestore-status"></span>Firestore Database</span>
+                    <span id="firestore-status-text">Checking...</span>
+                </div>
+                <div class="status-item">
+                    <span><span class="status-indicator status-pending" id="permissions-status"></span>Write Permissions</span>
+                    <span id="permissions-status-text">Checking...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Profile Data -->
+        <div class="debug-section">
+            <h3><i class="fas fa-user"></i> Current Profile Data</h3>
+            <div id="current-profile">
+                <div class="status-item">
+                    <span>User ID:</span>
+                    <span id="current-uid">-</span>
+                </div>
+                <div class="status-item">
+                    <span>Email:</span>
+                    <span id="current-email">-</span>
+                </div>
+                <div class="status-item">
+                    <span>Full Name:</span>
+                    <span id="current-name">-</span>
+                </div>
+                <div class="status-item">
+                    <span>Phone:</span>
+                    <span id="current-phone">-</span>
+                </div>
+                <div class="status-item">
+                    <span>Address:</span>
+                    <span id="current-address">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Profile Update -->
+        <div class="debug-section">
+            <h3><i class="fas fa-edit"></i> Test Profile Update</h3>
+            <div class="test-form">
+                <form id="test-profile-form">
+                    <div class="form-group">
+                        <label for="test-name">Full Name</label>
+                        <input type="text" id="test-name" class="form-input" value="Test User Updated" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="test-phone">Phone</label>
+                        <input type="tel" id="test-phone" class="form-input" value="9876543210">
+                    </div>
+                    <div class="form-group">
+                        <label for="test-address">Address</label>
+                        <textarea id="test-address" class="form-input" rows="2">123 Test Street, Test City</textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Test Update Profile
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="refresh-profile">
+                            <i class="fas fa-sync"></i> Refresh Data
+                        </button>
+                        <button type="button" class="btn btn-info" id="clear-log">
+                            <i class="fas fa-trash"></i> Clear Log
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Debug Log -->
+        <div class="debug-section">
+            <h3><i class="fas fa-terminal"></i> Debug Log</h3>
+            <div class="debug-log" id="debug-log"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/logger.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        let debugLog = [];
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            log('Debug page loaded', 'info');
+            initializeDebug();
+            bindEvents();
+        });
+
+        function bindEvents() {
+            document.getElementById('test-profile-form').addEventListener('submit', handleTestProfileUpdate);
+            document.getElementById('refresh-profile').addEventListener('click', refreshProfileData);
+            document.getElementById('clear-log').addEventListener('click', clearLog);
+        }
+
+        async function initializeDebug() {
+            log('Starting debug initialization...', 'info');
+            
+            // Wait for Firebase to initialize
+            await waitForFirebase();
+            
+            // Check Firebase service
+            await checkFirebaseService();
+            
+            // Check authentication
+            await checkAuthentication();
+            
+            // Check Firestore connection
+            await checkFirestoreConnection();
+            
+            // Check permissions
+            await checkWritePermissions();
+            
+            // Load current profile data
+            await loadCurrentProfile();
+            
+            log('Debug initialization complete', 'success');
+        }
+
+        async function waitForFirebase(timeout = 10000) {
+            const startTime = Date.now();
+            while (!window.firebaseService && (Date.now() - startTime) < timeout) {
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            
+            if (!window.firebaseService) {
+                log('Firebase service not available after timeout', 'error');
+                return false;
+            }
+            return true;
+        }
+
+        async function checkFirebaseService() {
+            try {
+                if (window.firebaseService && typeof window.firebaseService.updateUserData === 'function') {
+                    setStatus('firebase-status', 'pass', 'Available');
+                    log('Firebase service: OK', 'success');
+                } else {
+                    throw new Error('Firebase service not properly initialized');
+                }
+            } catch (error) {
+                setStatus('firebase-status', 'fail', 'Failed');
+                log(`Firebase service: ${error.message}`, 'error');
+            }
+        }
+
+        async function checkAuthentication() {
+            try {
+                return new Promise((resolve) => {
+                    window.firebaseService.auth.onAuthStateChanged(function(user) {
+                        if (user) {
+                            currentUser = user;
+                            setStatus('auth-status', 'pass', `Authenticated (${user.email})`);
+                            log(`Authentication: OK (${user.email})`, 'success');
+                            
+                            // Update current profile display
+                            document.getElementById('current-uid').textContent = user.uid;
+                            document.getElementById('current-email').textContent = user.email;
+                            
+                            resolve(true);
+                        } else {
+                            setStatus('auth-status', 'fail', 'Not authenticated');
+                            log('Authentication: Failed - User not logged in', 'error');
+                            resolve(false);
+                        }
+                    });
+                });
+            } catch (error) {
+                setStatus('auth-status', 'fail', 'Error');
+                log(`Authentication: ${error.message}`, 'error');
+            }
+        }
+
+        async function checkFirestoreConnection() {
+            try {
+                if (!window.firebaseService.db) {
+                    throw new Error('Firestore database not initialized');
+                }
+                
+                // Test read access
+                await window.firebaseService.db.doc('test/connection').get();
+                setStatus('firestore-status', 'pass', 'Connected');
+                log('Firestore connection: OK', 'success');
+            } catch (error) {
+                setStatus('firestore-status', 'fail', 'Failed');
+                log(`Firestore connection: ${error.message}`, 'error');
+            }
+        }
+
+        async function checkWritePermissions() {
+            try {
+                if (!currentUser) {
+                    throw new Error('No authenticated user');
+                }
+                
+                // Test write permissions by attempting to update user document
+                const testData = {
+                    testField: 'debug-test-' + Date.now(),
+                    updatedAt: new Date().toISOString()
+                };
+                
+                await window.firebaseService.updateUserData(currentUser.uid, testData);
+                setStatus('permissions-status', 'pass', 'Write access OK');
+                log('Write permissions: OK', 'success');
+                
+                // Clean up test field
+                try {
+                    await window.firebaseService.db.collection('users').doc(currentUser.uid).update({
+                        testField: window.firebaseService.db.FieldValue.delete()
+                    });
+                    log('Test field cleaned up', 'info');
+                } catch (cleanupError) {
+                    log(`Cleanup warning: ${cleanupError.message}`, 'warning');
+                }
+                
+            } catch (error) {
+                setStatus('permissions-status', 'fail', 'No write access');
+                log(`Write permissions: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadCurrentProfile() {
+            try {
+                if (!currentUser) {
+                    log('No current user for profile load', 'warning');
+                    return;
+                }
+                
+                const userData = await window.firebaseService.getUserData(currentUser.uid);
+                if (userData) {
+                    document.getElementById('current-name').textContent = userData.fullName || 'Not set';
+                    document.getElementById('current-phone').textContent = userData.phone || 'Not set';
+                    document.getElementById('current-address').textContent = userData.address || 'Not set';
+                    
+                    // Populate test form with current data
+                    document.getElementById('test-name').value = userData.fullName || 'Test User';
+                    document.getElementById('test-phone').value = userData.phone || '9876543210';
+                    document.getElementById('test-address').value = userData.address || '123 Test Street, Test City';
+                    
+                    log('Current profile data loaded', 'success');
+                } else {
+                    log('No profile data found in Firestore', 'warning');
+                }
+            } catch (error) {
+                log(`Error loading profile: ${error.message}`, 'error');
+            }
+        }
+
+        async function handleTestProfileUpdate(event) {
+            event.preventDefault();
+            log('Starting test profile update...', 'info');
+            
+            const form = event.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            try {
+                // Show loading state
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Testing...';
+                submitBtn.disabled = true;
+                
+                if (!currentUser) {
+                    throw new Error('No authenticated user');
+                }
+                
+                // Prepare test data
+                const updateData = {
+                    fullName: document.getElementById('test-name').value.trim(),
+                    phone: document.getElementById('test-phone').value.trim(),
+                    address: document.getElementById('test-address').value.trim(),
+                    email: currentUser.email,
+                    lastDebugUpdate: new Date().toISOString()
+                };
+                
+                log('Test data prepared:', 'info');
+                log(JSON.stringify(updateData, null, 2), 'info');
+                
+                // Attempt update with timeout
+                const updatePromise = window.firebaseService.updateUserData(currentUser.uid, updateData);
+                const timeoutPromise = new Promise((_, reject) => {
+                    setTimeout(() => reject(new Error('Update timeout after 10 seconds')), 10000);
+                });
+                
+                await Promise.race([updatePromise, timeoutPromise]);
+                log('Profile update: SUCCESS', 'success');
+                
+                // Verify the update by reading back the data
+                await new Promise(resolve => setTimeout(resolve, 1000)); // Wait a bit
+                const updatedData = await window.firebaseService.getUserData(currentUser.uid);
+                
+                if (updatedData) {
+                    log('Verification read successful:', 'success');
+                    log(JSON.stringify(updatedData, null, 2), 'info');
+                    
+                    // Update display
+                    document.getElementById('current-name').textContent = updatedData.fullName || 'Not set';
+                    document.getElementById('current-phone').textContent = updatedData.phone || 'Not set';
+                    document.getElementById('current-address').textContent = updatedData.address || 'Not set';
+                } else {
+                    log('Verification read failed - no data returned', 'error');
+                }
+                
+            } catch (error) {
+                log(`Profile update FAILED: ${error.message}`, 'error');
+                
+                // Provide specific error guidance
+                if (error.message.includes('permission-denied')) {
+                    log('ERROR: Firestore security rules are blocking the update', 'error');
+                    log('Check your Firestore security rules to ensure users can write to their own documents', 'info');
+                } else if (error.message.includes('offline')) {
+                    log('ERROR: App appears to be offline', 'error');
+                    log('Check your internet connection', 'info');
+                } else if (error.message.includes('timeout')) {
+                    log('ERROR: Request timed out', 'error');
+                    log('This could indicate a network or server issue', 'info');
+                }
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        async function refreshProfileData() {
+            log('Refreshing profile data...', 'info');
+            await loadCurrentProfile();
+        }
+
+        function setStatus(elementId, status, text) {
+            const indicator = document.getElementById(elementId);
+            const textElement = document.getElementById(elementId.replace('-status', '-status-text'));
+            
+            if (indicator) {
+                indicator.className = `status-indicator status-${status}`;
+            }
+            if (textElement) {
+                textElement.textContent = text;
+            }
+        }
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = {
+                timestamp,
+                message,
+                type
+            };
+            
+            debugLog.push(logEntry);
+            updateLogDisplay();
+            
+            // Also log to console
+            const consoleMethod = {
+                'info': 'log',
+                'success': 'log',
+                'warning': 'warn',
+                'error': 'error'
+            }[type] || 'log';
+            
+            console[consoleMethod](`[${timestamp}] ${message}`);
+        }
+
+        function updateLogDisplay() {
+            const logElement = document.getElementById('debug-log');
+            
+            logElement.innerHTML = debugLog.map(entry => {
+                const color = {
+                    'info': '#00ff00',
+                    'success': '#00ff00',
+                    'warning': '#ffff00',
+                    'error': '#ff0000'
+                }[entry.type] || '#ffffff';
+                
+                return `<div style="color: ${color}; margin-bottom: 5px;">[${entry.timestamp}] ${entry.message}</div>`;
+            }).join('');
+            
+            // Scroll to bottom
+            logElement.scrollTop = logElement.scrollHeight;
+        }
+
+        function clearLog() {
+            debugLog = [];
+            updateLogDisplay();
+            log('Debug log cleared', 'info');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Test - Gas Agency System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Inline CSS to force white background */
+        html, body {
+            background-color: white !important;
+            background: white !important;
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            padding: 50px;
+            text-align: center;
+            min-height: 100vh;
+            background: white !important;
+        }
+        
+        .test-box {
+            background: #f0f0f0;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 600px;
+            border: 2px solid #ddd;
+        }
+        
+        .color-indicator {
+            width: 100px;
+            height: 100px;
+            margin: 20px auto;
+            border: 3px solid #333;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .white-bg {
+            background-color: white !important;
+        }
+    </style>
+</head>
+<body class="white-bg">
+    <div class="test-container white-bg">
+        <h1>🎨 Background Color Test</h1>
+        
+        <div class="test-box">
+            <h2>Background Test Results</h2>
+            <p>If you can see this page with a white background, the CSS is working correctly.</p>
+            
+            <div class="color-indicator white-bg">
+                WHITE
+            </div>
+            
+            <p><strong>Current Background:</strong> <span id="bgColor">Checking...</span></p>
+            <p><strong>CSS Loaded:</strong> <span id="cssStatus">Checking...</span></p>
+            
+            <button onclick="forceWhiteBackground()" style="padding: 10px 20px; margin: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Force White Background
+            </button>
+            
+            <button onclick="checkStyles()" style="padding: 10px 20px; margin: 10px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Check Styles
+            </button>
+            
+            <button onclick="clearCache()" style="padding: 10px 20px; margin: 10px; background: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Clear Cache & Reload
+            </button>
+        </div>
+        
+        <div class="test-box">
+            <h3>Troubleshooting Steps:</h3>
+            <ol style="text-align: left; max-width: 400px; margin: 0 auto;">
+                <li>Press <strong>Ctrl+F5</strong> (or Cmd+Shift+R on Mac) to hard refresh</li>
+                <li>Clear browser cache and cookies</li>
+                <li>Try opening in incognito/private mode</li>
+                <li>Check if dark mode is enabled in your browser</li>
+                <li>Disable browser extensions temporarily</li>
+            </ol>
+        </div>
+        
+        <div class="test-box">
+            <h3>CSS Debug Info:</h3>
+            <div id="debugInfo" style="text-align: left; font-family: monospace; font-size: 12px; background: #f8f9fa; padding: 15px; border-radius: 5px;">
+                Loading debug information...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkStyles() {
+            const body = document.body;
+            const computedStyle = window.getComputedStyle(body);
+            const bgColor = computedStyle.backgroundColor;
+            const bgImage = computedStyle.backgroundImage;
+            
+            document.getElementById('bgColor').textContent = bgColor || 'Not detected';
+            
+            // Check if CSS files are loaded
+            const styleSheets = document.styleSheets;
+            let cssLoaded = false;
+            for (let i = 0; i < styleSheets.length; i++) {
+                if (styleSheets[i].href && styleSheets[i].href.includes('style.css')) {
+                    cssLoaded = true;
+                    break;
+                }
+            }
+            
+            document.getElementById('cssStatus').textContent = cssLoaded ? 'Yes' : 'No';
+            
+            // Debug info
+            const debugInfo = `
+Background Color: ${bgColor}
+Background Image: ${bgImage}
+CSS Files Loaded: ${styleSheets.length}
+User Agent: ${navigator.userAgent}
+Window Size: ${window.innerWidth}x${window.innerHeight}
+Color Scheme: ${window.matchMedia('(prefers-color-scheme: dark)').matches ? 'Dark' : 'Light'}
+            `;
+            
+            document.getElementById('debugInfo').textContent = debugInfo;
+        }
+        
+        function forceWhiteBackground() {
+            document.documentElement.style.backgroundColor = 'white';
+            document.body.style.backgroundColor = 'white';
+            document.body.style.background = 'white';
+            
+            // Add inline style to head
+            const style = document.createElement('style');
+            style.textContent = `
+                html, body {
+                    background-color: white !important;
+                    background: white !important;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            alert('White background forced! If this works, there might be a CSS loading issue.');
+        }
+        
+        function clearCache() {
+            if ('caches' in window) {
+                caches.keys().then(function(names) {
+                    names.forEach(function(name) {
+                        caches.delete(name);
+                    });
+                });
+            }
+            
+            // Force reload with cache bypass
+            window.location.reload(true);
+        }
+        
+        // Run checks on page load
+        window.addEventListener('load', function() {
+            setTimeout(checkStyles, 500);
+        });
+        
+        // Check every 2 seconds
+        setInterval(checkStyles, 2000);
+    </script>
+</body>
+</html>

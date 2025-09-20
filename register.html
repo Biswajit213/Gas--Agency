@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Gas Agency System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-fire"></i>
+                <span>GasBook</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="admin-login.html" class="nav-link">Admin Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Form -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-user-plus"></i>
+                <h1>Create Account</h1>
+                <p>Join GasBook for easy gas cylinder booking</p>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName" class="form-label">
+                            <i class="fas fa-user"></i>
+                            First Name *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            name="firstName" 
+                            class="form-input" 
+                            required 
+                            placeholder="Enter first name"
+                            autocomplete="given-name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName" class="form-label">
+                            <i class="fas fa-user"></i>
+                            Last Name *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            name="lastName" 
+                            class="form-input" 
+                            required 
+                            placeholder="Enter last name"
+                            autocomplete="family-name"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        Email Address *
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input" 
+                        required 
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" class="form-label">
+                        <i class="fas fa-phone"></i>
+                        Phone Number *
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        class="form-input" 
+                        required 
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="address" class="form-label">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Address *
+                    </label>
+                    <textarea 
+                        id="address" 
+                        name="address" 
+                        class="form-input" 
+                        required 
+                        placeholder="Enter your complete address"
+                        rows="3"
+                        autocomplete="street-address"
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city" class="form-label">
+                            <i class="fas fa-city"></i>
+                            City *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="city" 
+                            name="city" 
+                            class="form-input" 
+                            required 
+                            placeholder="Enter city"
+                            autocomplete="address-level2"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pincode" class="form-label">
+                            <i class="fas fa-map-pin"></i>
+                            Pincode *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="pincode" 
+                            name="pincode" 
+                            class="form-input" 
+                            required 
+                            placeholder="Enter pincode"
+                            pattern="[0-9]{6}"
+                            autocomplete="postal-code"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Password *
+                    </label>
+                    <div class="password-input-container">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            required 
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="6"
+                        >
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength" id="passwordStrength"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Confirm Password *
+                    </label>
+                    <div class="password-input-container">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            class="form-input" 
+                            required 
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                        >
+                        <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="terms.html" target="_blank">Terms of Service</a> and 
+                        <a href="privacy.html" target="_blank">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="subscribeNewsletter" name="subscribeNewsletter">
+                        <span class="checkmark"></span>
+                        Subscribe to newsletter for updates and offers
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+                </button>
+            </form>
+
+
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Login here</a></p>
+                <p>Are you an admin? <a href="admin-login.html">Admin Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content success-modal">
+            <div class="modal-header">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Registration Successful!</h2>
+            </div>
+            <div class="modal-body">
+                <p class="success-message-text">
+                    Welcome to GasBook! Your account has been created successfully.
+                </p>
+                <div class="success-details">
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>Verification email sent to your inbox</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-fire"></i>
+                        <span>12 gas cylinders allocated for the year</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Your account is secure and ready to use</span>
+                    </div>
+                </div>
+                <div class="next-steps">
+                    <h4>Next Steps:</h4>
+                    <ol>
+                        <li>Check your email and verify your account</li>
+                        <li>Login to your dashboard</li>
+                        <li>Start booking gas cylinders easily</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="goToLoginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Go to Login
+                </button>
+                <button type="button" class="btn btn-secondary" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="js/logger.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        // Debug Firebase initialization
+        function checkFirebaseInit() {
+            console.log('🔍 Checking Firebase initialization...');
+            console.log('Firebase available:', typeof firebase !== 'undefined');
+            console.log('firebaseService available:', typeof firebaseService !== 'undefined');
+
+            if (typeof firebase === 'undefined') {
+                console.error('❌ Firebase SDK not loaded');
+                return false;
+            }
+
+            if (typeof firebaseService === 'undefined') {
+                console.error('❌ firebaseService not initialized');
+                return false;
+            }
+
+            console.log('✅ Firebase initialization check passed');
+            return true;
+        }
+
+        // Initialize register page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait a bit for Firebase to initialize
+            setTimeout(() => {
+                if (checkFirebaseInit()) {
+                    const registerPage = new RegisterPage();
+                } else {
+                    console.error('❌ Firebase not properly initialized. Please refresh the page.');
+                    alert('Firebase is not properly loaded. Please refresh the page and try again.');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

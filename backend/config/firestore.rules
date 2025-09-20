@@ -1,0 +1,106 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+             exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    
+    function isValidUser() {
+      return isAuthenticated() && 
+             exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      allow read: if isAdmin();
+      allow create: if isAuthenticated() && 
+                       request.auth.uid == userId &&
+                       validateUserData();
+    }
+    
+    // Admins collection
+    match /admins/{adminId} {
+      allow read: if isOwner(adminId) || isAdmin();
+      allow write: if isAdmin();
+    }
+    
+    // Bookings collection
+    match /bookings/{bookingId} {
+      allow read, create: if isAuthenticated() && 
+                             (resource.data.userId == request.auth.uid || 
+                              request.data.userId == request.auth.uid);
+      allow update: if isOwner(resource.data.userId) || isAdmin();
+      allow delete: if isAdmin();
+      allow list: if isAdmin();
+    }
+    
+    // Notifications collection
+    match /notifications/{notificationId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+    
+    // Payments collection
+    match /payments/{paymentId} {
+      allow read, create: if isAuthenticated() && 
+                             (resource.data.userId == request.auth.uid || 
+                              request.data.userId == request.auth.uid);
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    // System logs collection
+    match /systemLogs/{logId} {
+      allow read, write: if isAdmin();
+      allow create: if isAuthenticated();
+    }
+    
+    // Cylinders collection (for inventory management)
+    match /cylinders/{cylinderId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+    
+    // Validation functions
+    function validateUserData() {
+      return request.data.keys().hasAll(['email', 'fullName', 'phone', 'address']) &&
+             request.data.email is string &&
+             request.data.fullName is string &&
+             request.data.phone is string &&
+             request.data.address is string &&
+             request.data.cylindersAllocated == 12 &&
+             request.data.cylindersUsed == 0 &&
+             request.data.isActive == true;
+    }
+    
+    function validateBookingData() {
+      return request.data.keys().hasAll(['userId', 'cylinderType', 'quantity', 'deliveryAddress']) &&
+             request.data.userId is string &&
+             request.data.cylinderType is string &&
+             request.data.quantity is number &&
+             request.data.quantity > 0 &&
+             request.data.quantity <= 5 &&
+             request.data.deliveryAddress is string;
+    }
+    
+    function validatePaymentData() {
+      return request.data.keys().hasAll(['userId', 'bookingId', 'amount', 'method']) &&
+             request.data.userId is string &&
+             request.data.bookingId is string &&
+             request.data.amount is number &&
+             request.data.amount > 0 &&
+             request.data.method is string;
+    }
+  }
+}

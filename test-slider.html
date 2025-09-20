@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Slider Test - Gas Agency</title>
+    <link rel="stylesheet" href="frontend/css/style.css">
+    <link rel="stylesheet" href="frontend/css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Test page specific styles */
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        .test-info {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <strong>Hero Slider Test</strong><br>
+        Auto-play: 5s<br>
+        Controls: Arrows, Dots, Keyboard, Touch
+    </div>
+
+    <!-- Hero Section with Slider -->
+    <section id="home" class="hero">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="hero-slide active">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <h1>Easy Gas Cylinder Booking</h1>
+                        <p>Book your gas cylinders online with just a few clicks. No more waiting on phone calls!</p>
+                        <div class="hero-buttons">
+                            <a href="#" class="btn btn-primary">Get Started</a>
+                            <a href="#" class="btn btn-secondary">Login</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-fire-flame-curved"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="hero-slide">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <h1>Fast & Reliable Delivery</h1>
+                        <p>Get your gas cylinders delivered to your doorstep within 24 hours. Track your order in real-time!</p>
+                        <div class="hero-buttons">
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                            <a href="#" class="btn btn-secondary">Our Services</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-truck-fast"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="hero-slide">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <h1>Safe & Secure Payments</h1>
+                        <p>Multiple payment options with 100% secure transactions. Pay online or cash on delivery!</p>
+                        <div class="hero-buttons">
+                            <a href="#" class="btn btn-primary">Join Now</a>
+                            <a href="#" class="btn btn-secondary">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Arrows -->
+            <button class="slider-nav prev" onclick="heroSlider.prevSlide()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-nav next" onclick="heroSlider.nextSlide()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+            <!-- Slider Dots -->
+            <div class="slider-dots">
+                <span class="dot active" onclick="heroSlider.currentSlide(1)"></span>
+                <span class="dot" onclick="heroSlider.currentSlide(2)"></span>
+                <span class="dot" onclick="heroSlider.currentSlide(3)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple logger for testing -->
+    <script>
+        class Logger {
+            constructor(name) {
+                this.name = name;
+            }
+            info(message) {
+                console.log(`[${this.name}] INFO: ${message}`);
+            }
+            warn(message) {
+                console.warn(`[${this.name}] WARN: ${message}`);
+            }
+            error(message) {
+                console.error(`[${this.name}] ERROR: ${message}`);
+            }
+            logUserAction(action, data) {
+                console.log(`[${this.name}] USER ACTION: ${action}`, data);
+            }
+        }
+    </script>
+    
+    <!-- Load main JavaScript -->
+    <script src="frontend/js/main.js"></script>
+</body>
+</html>

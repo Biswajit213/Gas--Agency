@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Gas Agency System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="auth-body admin-auth">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-fire"></i>
+                <span>GasBook</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="login.html" class="nav-link">User Login</a>
+                <a href="register.html" class="nav-link">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Login Form -->
+    <div class="auth-container">
+        <div class="auth-card admin-card">
+            <div class="auth-header">
+                <i class="fas fa-user-shield"></i>
+                <h1>Admin Login</h1>
+                <p>Administrative access to Gas Agency System</p>
+            </div>
+
+            <div class="admin-notice">
+                <i class="fas fa-info-circle"></i>
+                <p>This area is restricted to authorized administrators only.</p>
+            </div>
+
+            <form id="adminLoginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="adminEmail" class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        Admin Email *
+                    </label>
+                    <input 
+                        type="email" 
+                        id="adminEmail" 
+                        name="adminEmail" 
+                        class="form-input" 
+                        required 
+                        placeholder="Enter admin email"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Admin Password *
+                    </label>
+                    <div class="password-input-container">
+                        <input 
+                            type="password" 
+                            id="adminPassword" 
+                            name="adminPassword" 
+                            class="form-input" 
+                            required 
+                            placeholder="Enter admin password"
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="password-toggle" id="toggleAdminPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminCode" class="form-label">
+                        <i class="fas fa-key"></i>
+                        Admin Access Code *
+                    </label>
+                    <input 
+                        type="text" 
+                        id="adminCode" 
+                        name="adminCode" 
+                        class="form-input" 
+                        required 
+                        placeholder="Enter admin access code"
+                        autocomplete="off"
+                    >
+                    <small class="form-help">Contact system administrator for access code</small>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberAdmin" name="rememberAdmin">
+                            <span class="checkmark"></span>
+                            Keep me logged in
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full admin-btn" id="adminLoginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Admin Login
+                </button>
+            </form>
+
+            <div class="security-features">
+                <h4><i class="fas fa-shield-alt"></i> Security Features</h4>
+                <ul>
+                    <li><i class="fas fa-check"></i> Two-factor authentication</li>
+                    <li><i class="fas fa-check"></i> Session monitoring</li>
+                    <li><i class="fas fa-check"></i> Activity logging</li>
+                    <li><i class="fas fa-check"></i> IP restriction</li>
+                </ul>
+            </div>
+
+            <div class="auth-footer">
+                <p>Need help? <a href="mailto:admin@gasbook.com">Contact Support</a></p>
+                <p>Regular user? <a href="login.html">User Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Admin Login Success Modal -->
+    <div id="adminSuccessModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content success-modal admin-success">
+            <div class="modal-header">
+                <div class="success-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2>Admin Access Granted!</h2>
+            </div>
+            <div class="modal-body">
+                <p class="success-message-text">
+                    Welcome, Administrator! Accessing admin dashboard...
+                </p>
+                <div class="success-details">
+                    <div class="detail-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Loading admin dashboard</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-users"></i>
+                        <span>Managing user accounts</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Reviewing booking requests</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="js/logger.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        // Initialize admin login page
+        document.addEventListener('DOMContentLoaded', function() {
+            const adminLoginPage = new AdminLoginPage();
+        });
+    </script>
+</body>
+</html>
